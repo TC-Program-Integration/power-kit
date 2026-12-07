@@ -1,0 +1,51 @@
+{
+  "name": "@tc-program-integration/power-kit",
+  "version": "2.4.0",
+  "description": "The shared web kit of the Power Platform starter: the core (Xrm, Web API, metadata, dialogs, saving), the bilingual React UI kit and the schema builders, as TypeScript source for esbuild.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TC-Program-Integration/power-kit.git",
+    "directory": "packages/power-kit"
+  },
+  "homepage": "https://tc-program-integration.github.io/docs/guide/",
+  "keywords": [
+    "power-platform",
+    "dataverse",
+    "model-driven",
+    "web-resources",
+    "react"
+  ],
+  "files": [
+    "core",
+    "ui",
+    "schema-dsl",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./core": "./core/index.ts",
+    "./ui": "./ui/index.ts",
+    "./schema-dsl": "./schema-dsl/index.ts",
+    "./*": "./*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@types/xrm": "^9.0.97",
+    "chart.js": "^4.5.1",
+    "react": "^19.3.0",
+    "react-big-calendar": "^1.20.0",
+    "react-dom": "^19.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/xrm": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

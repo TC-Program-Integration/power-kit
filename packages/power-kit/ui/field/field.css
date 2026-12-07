@@ -1,0 +1,49 @@
+.pp-field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+.pp-field[hidden] {
+  display: none;
+}
+.pp-field > label {
+  font-weight: 600;
+}
+.pp-required {
+  color: var(--pp-error);
+}
+.pp-hint {
+  margin: 0;
+  color: var(--pp-muted);
+  font-size: calc(12 / 14 * 1rem);
+}
+.pp-error {
+  margin: 0;
+  color: var(--pp-error);
+  font-size: calc(12 / 14 * 1rem);
+}
+.pp-field input,
+.pp-field select,
+.pp-field textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--pp-border);
+  border-radius: 4px;
+  background: var(--pp-surface);
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.pp-field input[readonly],
+.pp-field textarea[readonly],
+.pp-field select:disabled {
+  background: var(--pp-surface-alt);
+  color: var(--pp-muted);
+}
+.pp-invalid input,
+.pp-invalid select,
+.pp-invalid textarea {
+  border-color: var(--pp-error);
+}

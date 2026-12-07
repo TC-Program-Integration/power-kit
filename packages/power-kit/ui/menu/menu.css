@@ -1,0 +1,59 @@
+.pp-menu {
+  position: relative;
+  display: inline-flex;
+}
+.pp-menu-button {
+  box-sizing: border-box;
+  width: var(--pp-target);
+  height: var(--pp-target);
+  padding: 0;
+}
+.pp-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+  transform-origin: top right;
+  animation: pp-drop-in var(--pp-base) var(--pp-ease);
+}
+.pp-menu-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: var(--pp-target);
+  padding: 4px 12px;
+  font: inherit;
+  color: var(--pp-text);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+.pp-menu-item svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--pp-muted);
+}
+.pp-menu-item:hover,
+.pp-menu-item:focus-visible {
+  background: var(--pp-surface-alt);
+  outline: none;
+}
+.pp-menu-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--pp-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-menu-list {
+    animation: none;
+  }
+}

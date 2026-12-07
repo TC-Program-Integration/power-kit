@@ -1,0 +1,74 @@
+/* The motion of a table: rows answer the pointer and the selection, a removed row slides away, and the sort arrow turns
+   round. Rows do not animate when they arrive: a list that is shown or filtered is information, not an entrance. */
+.pp-table tbody tr {
+  transition: background-color var(--pp-fast) var(--pp-ease);
+}
+.pp-table tbody td:first-child {
+  box-shadow: inset 0 0 0 var(--pp-accent);
+  transition: box-shadow var(--pp-base) var(--pp-ease);
+}
+.pp-table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--pp-accent) 45%, transparent);
+}
+.pp-table tbody tr.pp-selected td:first-child,
+.pp-table tbody tr:has([aria-current="true"]) td:first-child {
+  box-shadow: inset 3px 0 0 var(--pp-accent);
+}
+.pp-table tbody tr:has([aria-current="true"]) {
+  background: color-mix(in srgb, var(--pp-accent) 8%, var(--pp-surface));
+}
+.pp-table th {
+  transition: color var(--pp-fast) var(--pp-ease);
+}
+.pp-table-sort {
+  transition: color var(--pp-fast) var(--pp-ease);
+}
+.pp-table-sort:hover {
+  color: var(--pp-text);
+}
+.pp-table-sort::after {
+  content: " \25B2";
+  display: inline-block;
+  font-size: 0.7em;
+  opacity: 0.3;
+  transition:
+    opacity var(--pp-base) var(--pp-ease),
+    transform var(--pp-base) var(--pp-ease);
+}
+.pp-table-sort:hover::after,
+.pp-table-sort:focus-visible::after {
+  opacity: 0.65;
+}
+[aria-sort="ascending"] .pp-table-sort::after,
+[aria-sort="descending"] .pp-table-sort::after {
+  opacity: 1;
+}
+[aria-sort="descending"] .pp-table-sort::after {
+  transform: rotate(180deg);
+}
+[aria-sort="ascending"] .pp-table-sort,
+[aria-sort="descending"] .pp-table-sort {
+  color: var(--pp-text);
+}
+.pp-table-empty {
+  animation: pp-fade-in var(--pp-slow) var(--pp-ease);
+}
+.pp-table input[type="checkbox"] {
+  accent-color: var(--pp-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-table tbody tr,
+  .pp-table tbody td:first-child,
+  .pp-table-sort,
+  .pp-table-sort::after,
+  .pp-table-empty {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* A row that is removed leaves (as specific as the rules that make rows arrive, or it would arrive again instead). */
+.pp-table tbody tr.is-leaving,
+.pp-table tbody tr.is-leaving:nth-child(n + 13) {
+  animation: pp-leave-row var(--pp-base) var(--pp-ease) forwards;
+}

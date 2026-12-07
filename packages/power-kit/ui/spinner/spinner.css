@@ -1,0 +1,24 @@
+.pp-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pp-muted);
+}
+.pp-spinner-dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--pp-border);
+  border-top-color: var(--pp-accent);
+  border-radius: 50%;
+  animation: pp-spin 0.8s linear infinite;
+}
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-spinner-dot {
+    animation-duration: 3s;
+  }
+}

@@ -1,0 +1,43 @@
+# Checks every pull request and every push to main: the web package (format, lint, types, tests with coverage),
+# the Python package (Black, Ruff, Pyright, tests) and that both packages build.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: power-kit (format, lint, types, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:web
+      - run: pnpm --filter @tc-program-integration/power-kit pack --pack-destination dist
+
+  python:
+    name: flowkit (Black, Ruff, Pyright, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run black --check packages/flowkit
+      - run: uv run ruff check packages/flowkit
+      - run: uv run pyright -p pyproject.toml
+      - run: uv run python -m unittest discover -s packages/flowkit/tests -t packages/flowkit -p "test_*.py"
+      - run: uv build --package power-flowkit --clear -o packages/flowkit/dist

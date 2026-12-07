@@ -1,0 +1,29 @@
+/* Month grid: the bars' rows, the crowded-day buttons are in scheduler-more.css. The month's frame is the body, not the
+   grid, and its height is final the moment it is set (nothing eases it), so the library can measure how many entries a
+   day shows without reading a height that is about to change. */
+.pp-sc-body.pp-sc-month {
+  box-sizing: border-box;
+  height: var(--pp-sc-month-height);
+  overflow: hidden;
+  border: 1px solid var(--pp-border);
+}
+.pp-sc-month .rbc-month-view {
+  border: 0;
+}
+/* The month's heights never ease, whatever a stylesheet or a motion mode says (the doubled :root outweighs any rule). */
+:root:root .pp-sc,
+:root:root .pp-sc-body.pp-sc-month,
+:root:root .pp-sc-month .rbc-calendar,
+:root:root .pp-sc-month .rbc-month-view,
+:root:root .pp-sc-month .rbc-month-row {
+  transition: none !important;
+}
+.rbc-row-segment {
+  padding: 0 1px 1px;
+}
+.rbc-row-segment .rbc-event-content {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

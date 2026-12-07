@@ -1,0 +1,24 @@
+.pp-language {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 24px 0;
+}
+
+.pp-page-actions .pp-language {
+  padding: 0;
+}
+
+.pp-language button {
+  font: inherit;
+  color: var(--pp-accent);
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-accent);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.pp-language button:focus-visible {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: 3px;
+}

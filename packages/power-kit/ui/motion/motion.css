@@ -1,0 +1,144 @@
+@import "./motion-modes.css";
+/* Motion: one set of durations and one easing, so every animation of the kit has the same feel. Motion never
+   carries meaning by itself (words, colours and shapes do), and with reduced motion everything just appears. */
+:root {
+  --pp-ease: cubic-bezier(0.2, 0, 0, 1);
+  --pp-fast: 0.12s;
+  --pp-base: 0.2s;
+  --pp-slow: 0.3s;
+}
+
+@keyframes pp-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pp-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes pp-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+/* Dialogs: the veil fades in and the card rises into place. */
+.pp-dialog-backdrop {
+  animation: pp-fade-in var(--pp-base) var(--pp-ease);
+}
+.pp-dialog {
+  animation: pp-pop-in var(--pp-slow) var(--pp-ease);
+}
+.pp-record-picker[open] {
+  animation: pp-pop-in var(--pp-slow) var(--pp-ease);
+}
+.pp-record-picker[open]::backdrop {
+  animation: pp-fade-in var(--pp-base) var(--pp-ease);
+}
+
+/* Small controls answer the pointer. */
+.pp-button,
+.pp-tab,
+.pp-modal-close,
+.pp-badge,
+select,
+input,
+textarea {
+  transition:
+    background-color var(--pp-fast) var(--pp-ease),
+    border-color var(--pp-fast) var(--pp-ease),
+    color var(--pp-fast) var(--pp-ease),
+    box-shadow var(--pp-base) var(--pp-ease),
+    transform var(--pp-fast) var(--pp-ease);
+}
+.pp-tab {
+  transition-property: color, border-color, background-color;
+}
+.pp-tab:hover {
+  color: var(--pp-text);
+  background: var(--pp-surface-alt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-dialog-backdrop,
+  .pp-dialog,
+  .pp-record-picker[open],
+  .pp-record-picker[open]::backdrop,
+  .pp-button,
+  .pp-tab,
+  .pp-modal-close,
+  .pp-badge,
+  select,
+  input,
+  textarea {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Exits: the same movements backwards. A thing that is leaving keeps its place (`is-closing`) until the animation
+   is over, and cannot be pressed meanwhile. */
+@keyframes pp-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pp-pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes pp-drop-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.is-closing {
+  pointer-events: none;
+}
+.pp-dialog-backdrop.is-closing {
+  animation: pp-fade-out var(--pp-base) var(--pp-ease) forwards;
+}
+.pp-dialog-backdrop.is-closing .pp-dialog {
+  animation: pp-pop-out var(--pp-base) var(--pp-ease) forwards;
+}
+
+/* An item removed from a list slides away and shrinks to nothing (a row of a table only fades and slides). */
+:root {
+  interpolate-size: allow-keywords;
+}
+@keyframes pp-leave {
+  to {
+    height: 0;
+    padding-block: 0;
+    margin-block: 0;
+    overflow: hidden;
+    border-width: 0;
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes pp-leave-row {
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+.is-leaving {
+  pointer-events: none;
+  animation: pp-leave var(--pp-base) var(--pp-ease) forwards;
+}
+tr.is-leaving {
+  animation-name: pp-leave-row;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-leaving {
+    animation: none;
+  }
+}

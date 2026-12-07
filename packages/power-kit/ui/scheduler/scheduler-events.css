@@ -1,0 +1,151 @@
+/* Entry bars: colour keys, selected and focus rings, pending (dashed edge plus the word
+   "Pending"), travel bands, kinds, and the drag and resize states. The text is always
+   --pp-text on a light tint of the colour, so contrast stays above WCAG AA (4.5:1). */
+.pp-sc .rbc-event {
+  --pp-sc-colour: var(--pp-muted);
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--pp-text);
+  background: color-mix(in srgb, var(--pp-sc-colour) 16%, var(--pp-surface));
+  border: 1px solid color-mix(in srgb, var(--pp-sc-colour) 55%, var(--pp-surface));
+  border-left: 5px solid var(--pp-sc-colour);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.pp-sc .pp-sc-c1 {
+  --pp-sc-colour: var(--pp-chart-1);
+}
+.pp-sc .pp-sc-c2 {
+  --pp-sc-colour: var(--pp-chart-2);
+}
+.pp-sc .pp-sc-c3 {
+  --pp-sc-colour: var(--pp-chart-3);
+}
+.pp-sc .pp-sc-c4 {
+  --pp-sc-colour: var(--pp-chart-4);
+}
+.pp-sc .pp-sc-c5 {
+  --pp-sc-colour: var(--pp-chart-5);
+}
+.pp-sc .pp-sc-c6 {
+  --pp-sc-colour: var(--pp-chart-6);
+}
+.pp-sc .pp-sc-neutral {
+  --pp-sc-colour: var(--pp-muted);
+}
+.pp-sc .rbc-event.rbc-selected {
+  background: color-mix(in srgb, var(--pp-sc-colour) 30%, var(--pp-surface));
+  box-shadow: 0 0 0 2px var(--pp-text);
+  font-weight: 600;
+}
+.pp-sc .rbc-event.rbc-event-continues-prior {
+  border-left-width: 1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.pp-sc .rbc-event.rbc-event-continues-after {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+/* The library works out how many entries fit a day from a hidden dummy event that holds only a space. The dummy must be
+   as tall as a real entry (its button is 24px), or the month draws one entry too many on a tight row and its "+N"
+   sticks out past the bottom of the day. */
+.pp-sc .rbc-event-content {
+  min-width: 0;
+  min-height: 24px;
+}
+.pp-sc-event-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 24px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: calc(12 / 14 * 1rem);
+  line-height: 24px;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: inherit;
+}
+.pp-sc-event-button:focus-visible {
+  outline: 2px solid var(--pp-text);
+  outline-offset: -3px;
+  background: color-mix(in srgb, var(--pp-sc-colour) 30%, var(--pp-surface));
+}
+.pp-sc-event-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-sc-travel-icon,
+.pp-tg-travel-icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+.pp-sc-pending-tag {
+  flex: none;
+  padding: 0 4px;
+  font-size: calc(11 / 14 * 1rem);
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: var(--pp-surface);
+  background: var(--pp-text);
+  border-radius: 2px;
+}
+.pp-sc-flag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--pp-error);
+}
+.pp-sc-flag svg {
+  width: 13px;
+  height: 13px;
+}
+/* Pending: a dashed edge on top, right and bottom, never colour alone (the word is in the bar too) */
+.pp-sc .rbc-event.pp-sc-pending {
+  border: 2px dashed var(--pp-text);
+  border-left: 5px solid var(--pp-sc-colour);
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pp-sc-colour) 16%, var(--pp-surface)) 0 6px,
+    var(--pp-surface) 6px 12px
+  );
+}
+.pp-sc .rbc-event.pp-sc-kind-vacation {
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--pp-sc-colour) 14%, var(--pp-surface)) 0 4px,
+    var(--pp-surface) 4px 8px
+  );
+}
+.pp-sc .rbc-event.pp-sc-kind-holiday {
+  font-weight: 600;
+  background: var(--pp-surface-alt);
+  border-color: var(--pp-border);
+  border-left-color: var(--pp-text);
+}
+
+/* The initials of the person on a bar (when the colour is by person): the colour says it at a glance, the letters say it
+   to someone who cannot tell the colours apart. */
+.pp-sc-initials {
+  flex: none;
+  padding: 0 3px;
+  font-size: calc(11 / 14 * 1rem);
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.02em;
+  color: var(--pp-text);
+  background: color-mix(in srgb, var(--pp-sc-colour) 30%, var(--pp-surface));
+  border: 1px solid color-mix(in srgb, var(--pp-sc-colour) 60%, var(--pp-surface));
+  border-radius: 4px;
+}

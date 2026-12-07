@@ -1,0 +1,14 @@
+.pp-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.pp-status {
+  margin: 0 auto 0 0;
+  color: var(--pp-muted);
+}
+.pp-status[data-kind="error"] {
+  color: var(--pp-error);
+}

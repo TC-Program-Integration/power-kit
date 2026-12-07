@@ -1,0 +1,49 @@
+/* The gear button in the title row, and the settings dialog. */
+.pp-settings-button {
+  box-sizing: border-box;
+  width: var(--pp-target);
+  height: var(--pp-target);
+  padding: 0;
+}
+.pp-settings {
+  display: grid;
+  gap: 18px;
+}
+.pp-settings-group {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pp-surface-alt);
+}
+.pp-settings-group h3 {
+  margin: 0;
+  font-size: calc(14 / 14 * 1rem);
+}
+.pp-settings-field {
+  display: grid;
+  gap: 4px;
+}
+.pp-settings-help {
+  margin: 0;
+  font-size: calc(12 / 14 * 1rem);
+  color: var(--pp-muted);
+}
+.pp-settings-check {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.pp-settings-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pp-accent);
+}
+.pp-settings .pp-dialog-actions {
+  margin-top: 0;
+}
+@media print {
+  .pp-settings-button {
+    display: none;
+  }
+}

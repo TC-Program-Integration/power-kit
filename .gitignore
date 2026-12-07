@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test/.coverage/
+*.log
+__pycache__/
+.venv/
+.ruff_cache/
+.eslintcache
+.env
+.claude
+CLAUDE.md

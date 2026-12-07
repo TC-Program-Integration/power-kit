@@ -1,0 +1,24 @@
+[project]
+name = "power-flowkit"
+version = "2.4.0"
+description = "Write Power Automate cloud flows as Python, check them, and package them as a Dataverse solution."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# The standard library only: building a flow needs nothing else.
+dependencies = []
+keywords = ["power-automate", "power-platform", "dataverse", "flows"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+
+[project.urls]
+Homepage = "https://tc-program-integration.github.io/docs/guide/"
+Repository = "https://github.com/TC-Program-Integration/power-kit"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Published as power-flowkit (flowkit is taken on PyPI), imported as flowkit.
+module-name = "flowkit"

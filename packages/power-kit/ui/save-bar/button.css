@@ -1,0 +1,45 @@
+.pp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: calc(13 / 14 * 1rem);
+  line-height: 1.4;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--pp-accent);
+  background: var(--pp-accent);
+  color: var(--pp-on-accent, #fff);
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: calc(var(--pp-target) - 2px);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.pp-button svg {
+  display: block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+.pp-button.pp-secondary {
+  background: transparent;
+  color: var(--pp-accent);
+}
+.pp-button.pp-danger {
+  border-color: var(--pp-error);
+  background: var(--pp-error);
+}
+.pp-button.pp-danger.pp-secondary {
+  background: transparent;
+  color: var(--pp-error);
+}
+.pp-button:focus-visible {
+  outline: 2px solid var(--pp-text);
+  outline-offset: 2px;
+}
+.pp-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

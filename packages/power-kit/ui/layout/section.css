@@ -1,0 +1,12 @@
+.pp-section {
+  display: grid;
+  gap: var(--pp-gap);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.pp-section > legend {
+  font-size: calc(16 / 14 * 1rem);
+  font-weight: 600;
+  padding: 0 0 4px;
+}

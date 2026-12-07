@@ -1,0 +1,136 @@
+/* Dragging in the team grid, as in the calendar: the bar being dragged dims, a ghost bar shows the days it would have
+   (live, as the pointer moves over the days), the edges show a grip when the pointer is over the bar, and the ghost
+   eases in. The ghost sits in the same grid as the bars, so its columns, spans and lanes come from the same classes. */
+@keyframes pp-tg-ghost-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
+}
+
+.pp-tg-ghosts {
+  display: grid;
+  grid-template-columns: repeat(var(--pp-tg-days), minmax(0, 1fr));
+  grid-auto-rows: 26px;
+  gap: 2px 0;
+  align-content: start;
+  padding: 3px 0;
+  pointer-events: none;
+}
+
+.pp-tg-ghost {
+  --pp-sc-colour: var(--pp-muted);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 6px 0 8px;
+  font-weight: 600;
+  color: var(--pp-text);
+  background: color-mix(in srgb, var(--pp-sc-colour) 30%, var(--pp-surface));
+  border: 2px dashed var(--pp-sc-colour);
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 20%);
+  transform-origin: left center;
+  animation: pp-tg-ghost-in var(--pp-fast) var(--pp-ease);
+}
+
+.pp-tg-dragged {
+  opacity: 0.4;
+}
+
+/* The grip on each edge of an editable bar: it shows when the pointer is over the bar. */
+.pp-tg-handle::after {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 12px;
+  content: "";
+  background: var(--pp-sc-colour);
+  border-radius: 1px;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity var(--pp-fast) var(--pp-ease);
+}
+
+.pp-tg-handle-start::after {
+  left: 2px;
+}
+
+.pp-tg-handle-end::after {
+  right: 2px;
+}
+
+.pp-tg-bar:hover .pp-tg-handle::after,
+.pp-tg-handle:hover::after {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-tg-ghost,
+  .pp-tg-handle::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* A bar that goes away (a change was taken back, or the entry went to another row) shrinks and fades where it is. */
+@keyframes pp-tg-leave {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.pp-tg-bar.is-leaving {
+  pointer-events: none;
+  animation: pp-tg-leave var(--pp-base) var(--pp-ease) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-tg-bar.is-leaving {
+    animation: none;
+  }
+}
+
+/* Changing 1, 2 or 4 weeks: the bars slide to their new width (useSlide), and the days and cells fade in at the new
+   width at the same time and pace. The grid draws them again for each number of days (its key), so they all arrive. */
+.pp-tg-cells {
+  animation: pp-fade-in var(--pp-slow) var(--pp-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-tg-cells {
+    animation: none;
+  }
+}
+
+/* How booked a person is, under the name: a small meter and the numbers (the text is what a screen reader reads). */
+.pp-tg-load {
+  display: grid;
+  gap: 2px;
+  margin-top: 3px;
+  font-size: calc(11 / 14 * 1rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--pp-muted);
+}
+.pp-tg-load meter {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pp-surface-alt);
+}
+.pp-tg-load meter::-webkit-meter-bar {
+  height: 4px;
+  background: var(--pp-surface-alt);
+  border: 0;
+  border-radius: 2px;
+}
+.pp-tg-load meter::-webkit-meter-optimum-value,
+.pp-tg-load meter::-webkit-meter-suboptimum-value,
+.pp-tg-load meter::-webkit-meter-even-less-good-value {
+  background: var(--pp-accent);
+  border-radius: 2px;
+}
+.pp-tg-load meter::-moz-meter-bar {
+  background: var(--pp-accent);
+  border-radius: 2px;
+}

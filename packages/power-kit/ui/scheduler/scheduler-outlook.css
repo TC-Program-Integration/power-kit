@@ -1,0 +1,126 @@
+/* The Outlook category colours (Microsoft's OlCategoryColor palette, hex from the Outlook object model), as colour keys for the bars and the legend. A bar uses one as its edge and a light tint of it as its fill, so the text stays --pp-text with AA contrast. */
+.pp-sc .pp-sc-red,
+.pp-tg .pp-sc-red,
+.pp-sc-swatches .pp-sc-red {
+  --pp-sc-colour: #f07d88;
+}
+.pp-sc .pp-sc-orange,
+.pp-tg .pp-sc-orange,
+.pp-sc-swatches .pp-sc-orange {
+  --pp-sc-colour: #ff8c00;
+}
+.pp-sc .pp-sc-peach,
+.pp-tg .pp-sc-peach,
+.pp-sc-swatches .pp-sc-peach {
+  --pp-sc-colour: #fecb6f;
+}
+.pp-sc .pp-sc-yellow,
+.pp-tg .pp-sc-yellow,
+.pp-sc-swatches .pp-sc-yellow {
+  --pp-sc-colour: #fff100;
+}
+.pp-sc .pp-sc-green,
+.pp-tg .pp-sc-green,
+.pp-sc-swatches .pp-sc-green {
+  --pp-sc-colour: #5fbe7d;
+}
+.pp-sc .pp-sc-teal,
+.pp-tg .pp-sc-teal,
+.pp-sc-swatches .pp-sc-teal {
+  --pp-sc-colour: #33bab1;
+}
+.pp-sc .pp-sc-olive,
+.pp-tg .pp-sc-olive,
+.pp-sc-swatches .pp-sc-olive {
+  --pp-sc-colour: #a3b367;
+}
+.pp-sc .pp-sc-blue,
+.pp-tg .pp-sc-blue,
+.pp-sc-swatches .pp-sc-blue {
+  --pp-sc-colour: #55abe5;
+}
+.pp-sc .pp-sc-purple,
+.pp-tg .pp-sc-purple,
+.pp-sc-swatches .pp-sc-purple {
+  --pp-sc-colour: #a895e2;
+}
+.pp-sc .pp-sc-maroon,
+.pp-tg .pp-sc-maroon,
+.pp-sc-swatches .pp-sc-maroon {
+  --pp-sc-colour: #e48bb5;
+}
+.pp-sc .pp-sc-steel,
+.pp-tg .pp-sc-steel,
+.pp-sc-swatches .pp-sc-steel {
+  --pp-sc-colour: #b9c0cb;
+}
+.pp-sc .pp-sc-dark-steel,
+.pp-tg .pp-sc-dark-steel,
+.pp-sc-swatches .pp-sc-dark-steel {
+  --pp-sc-colour: #4c596e;
+}
+.pp-sc .pp-sc-gray,
+.pp-tg .pp-sc-gray,
+.pp-sc-swatches .pp-sc-gray {
+  --pp-sc-colour: #ababab;
+}
+.pp-sc .pp-sc-dark-gray,
+.pp-tg .pp-sc-dark-gray,
+.pp-sc-swatches .pp-sc-dark-gray {
+  --pp-sc-colour: #666666;
+}
+.pp-sc .pp-sc-black,
+.pp-tg .pp-sc-black,
+.pp-sc-swatches .pp-sc-black {
+  --pp-sc-colour: #474747;
+}
+.pp-sc .pp-sc-dark-red,
+.pp-tg .pp-sc-dark-red,
+.pp-sc-swatches .pp-sc-dark-red {
+  --pp-sc-colour: #910a19;
+}
+.pp-sc .pp-sc-dark-orange,
+.pp-tg .pp-sc-dark-orange,
+.pp-sc-swatches .pp-sc-dark-orange {
+  --pp-sc-colour: #ce4b28;
+}
+.pp-sc .pp-sc-dark-peach,
+.pp-tg .pp-sc-dark-peach,
+.pp-sc-swatches .pp-sc-dark-peach {
+  --pp-sc-colour: #a47332;
+}
+.pp-sc .pp-sc-dark-yellow,
+.pp-tg .pp-sc-dark-yellow,
+.pp-sc-swatches .pp-sc-dark-yellow {
+  --pp-sc-colour: #b0a923;
+}
+.pp-sc .pp-sc-dark-green,
+.pp-tg .pp-sc-dark-green,
+.pp-sc-swatches .pp-sc-dark-green {
+  --pp-sc-colour: #026802;
+}
+.pp-sc .pp-sc-dark-teal,
+.pp-tg .pp-sc-dark-teal,
+.pp-sc-swatches .pp-sc-dark-teal {
+  --pp-sc-colour: #1c6367;
+}
+.pp-sc .pp-sc-dark-olive,
+.pp-tg .pp-sc-dark-olive,
+.pp-sc-swatches .pp-sc-dark-olive {
+  --pp-sc-colour: #5c6a22;
+}
+.pp-sc .pp-sc-dark-blue,
+.pp-tg .pp-sc-dark-blue,
+.pp-sc-swatches .pp-sc-dark-blue {
+  --pp-sc-colour: #254069;
+}
+.pp-sc .pp-sc-dark-purple,
+.pp-tg .pp-sc-dark-purple,
+.pp-sc-swatches .pp-sc-dark-purple {
+  --pp-sc-colour: #562685;
+}
+.pp-sc .pp-sc-dark-maroon,
+.pp-tg .pp-sc-dark-maroon,
+.pp-sc-swatches .pp-sc-dark-maroon {
+  --pp-sc-colour: #80275d;
+}

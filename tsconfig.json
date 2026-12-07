@@ -1,0 +1,34 @@
+// The package source (packages/power-kit): browser and Xrm types only. Tests and configs: test/tsconfig.json.
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "ES2022"],
+    "types": ["xrm"],
+    "strict": true,
+    "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": "node_modules/.cache/tsc/root.tsbuildinfo",
+    "jsx": "react-jsx",
+    "paths": {
+      "@core": ["./packages/power-kit/core/index.ts"],
+      "@core/*": ["./packages/power-kit/core/*"],
+      "@ui": ["./packages/power-kit/ui/index.ts"],
+      "@ui/*": ["./packages/power-kit/ui/*"],
+      "@schema-dsl": ["./packages/power-kit/schema-dsl/index.ts"],
+      "@schema-dsl/*": ["./packages/power-kit/schema-dsl/*"]
+    },
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUnusedLocals": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true
+  },
+  "include": ["packages/power-kit/**/*.ts", "packages/power-kit/**/*.tsx", "types/**/*.d.ts"],
+  "exclude": ["node_modules", "**/node_modules", "dist"]
+}

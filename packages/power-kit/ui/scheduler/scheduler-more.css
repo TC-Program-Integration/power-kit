@@ -1,0 +1,141 @@
+/* The "+N" button of a crowded month day and the short list it opens. The list is drawn inside the day's cell and placed by classes: it opens towards the left in the last columns
+   and upwards in the last rows, so it always stays on the page. */
+.pp-sc .rbc-show-more.pp-sc-more {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 2px 4px;
+  align-items: center;
+  min-width: 0;
+  padding: 1px 1px 0;
+}
+.pp-sc-more-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  overflow: hidden;
+  font: inherit;
+  font-size: calc(12 / 14 * 1rem);
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--pp-accent);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--pp-surface);
+  border: 1px solid color-mix(in srgb, var(--pp-accent) 45%, var(--pp-surface));
+  border-radius: 4px;
+}
+.pp-sc-more-button:hover {
+  color: var(--pp-text);
+  background: var(--pp-surface-alt);
+}
+.pp-sc-more-button:focus-visible,
+.pp-sc-more-item:focus-visible,
+.pp-sc-more-close:focus-visible {
+  outline: 2px solid var(--pp-text);
+  outline-offset: 1px;
+}
+.pp-sc-more-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.pp-sc-more-list {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  width: 260px;
+  max-height: 280px;
+  padding: 0 6px 6px;
+  overflow-y: auto;
+  font-size: calc(12 / 14 * 1rem);
+  line-height: 1.3;
+  color: var(--pp-text);
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-border);
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 24%);
+}
+.pp-sc-more-left .pp-sc-more-list {
+  right: 0;
+  left: auto;
+}
+.rbc-month-row:nth-last-child(-n + 2) .pp-sc-more-list {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+.rbc-month-row:has(.pp-sc-more-list) {
+  z-index: 20;
+  overflow: visible;
+}
+.pp-sc-more-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -6px 4px;
+  padding: 4px 6px;
+  font-weight: 600;
+  background: var(--pp-surface-alt);
+  border-bottom: 1px solid var(--pp-border);
+}
+.pp-sc-more-close {
+  display: inline-flex;
+  padding: 2px;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.pp-sc-more-item {
+  --pp-sc-colour: var(--pp-muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 24px;
+  margin-top: 3px;
+  padding: 0 6px;
+  font: inherit;
+  color: var(--pp-text);
+  text-align: left;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--pp-sc-colour) 16%, var(--pp-surface));
+  border: 1px solid color-mix(in srgb, var(--pp-sc-colour) 55%, var(--pp-surface));
+  border-left: 5px solid var(--pp-sc-colour);
+  border-radius: 4px;
+}
+.pp-sc-more-item.pp-sc-pending {
+  border-style: dashed dashed dashed solid;
+}
+.pp-sc-more-flag {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--pp-error);
+}
+
+.pp-sc-more-list {
+  transform-origin: top left;
+  animation: pp-drop-in var(--pp-base, 0.2s) var(--pp-ease, ease-out);
+}
+.pp-sc-more-left .pp-sc-more-list {
+  transform-origin: top right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-sc-more-list {
+    animation: none;
+  }
+}
+
+.pp-sc-more-list.is-closing {
+  animation: pp-drop-out var(--pp-base, 0.2s) var(--pp-ease, ease-in) forwards;
+}

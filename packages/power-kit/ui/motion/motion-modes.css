@@ -1,0 +1,30 @@
+/* How much the page moves, by the user's choice (data-motion on the root element, set from the preferences).
+   Off: nothing animates or transitions (the loading spinner still turns: it is information, not decoration).
+   Reduced: the same changes, but quick, once, and one after another no more (no stagger). Every duration is a token
+   (motion.css), and the tokens are shorter here, so a transition or an animation is as long as motion.ts says it is
+   (the exits wait that long to be removed). Nothing gets a transition it did not ask for, so a size never eases by
+   accident. The toast's countdown bar keeps its real length in Reduced (and steps in Off): it shows time, not
+   decoration. */
+:root[data-motion="off"] *:not(.pp-spinner, .sc-toast-timer),
+:root[data-motion="off"] *:not(.pp-spinner, .sc-toast-timer)::before,
+:root[data-motion="off"] *:not(.pp-spinner, .sc-toast-timer)::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-motion="off"] .sc-toast-timer {
+  transition: none !important;
+  animation-timing-function: steps(6, end) !important;
+}
+:root[data-motion="reduced"] {
+  --pp-fast: 0.08s;
+  --pp-base: 0.12s;
+  --pp-slow: 0.15s;
+}
+:root[data-motion="reduced"] *:not(.pp-spinner, .sc-toast-timer),
+:root[data-motion="reduced"] *:not(.pp-spinner, .sc-toast-timer)::before,
+:root[data-motion="reduced"] *:not(.pp-spinner, .sc-toast-timer)::after {
+  animation-delay: 0s !important;
+  /* Nothing repeats (a pulse that repeats is the kind of motion this mode is for). */
+  animation-iteration-count: 1 !important;
+}

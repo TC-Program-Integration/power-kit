@@ -1,0 +1,109 @@
+/* The second colour of a gradient (one booking = one pair of Outlook colours), and the gradient itself: a light tint of each, so the text keeps AA contrast. Selected and travel bars keep their own look. */
+.pp-sc .pp-sc-to-red,
+.pp-tg .pp-sc-to-red {
+  --pp-sc-colour-2: #f07d88;
+}
+.pp-sc .pp-sc-to-orange,
+.pp-tg .pp-sc-to-orange {
+  --pp-sc-colour-2: #ff8c00;
+}
+.pp-sc .pp-sc-to-peach,
+.pp-tg .pp-sc-to-peach {
+  --pp-sc-colour-2: #fecb6f;
+}
+.pp-sc .pp-sc-to-yellow,
+.pp-tg .pp-sc-to-yellow {
+  --pp-sc-colour-2: #fff100;
+}
+.pp-sc .pp-sc-to-green,
+.pp-tg .pp-sc-to-green {
+  --pp-sc-colour-2: #5fbe7d;
+}
+.pp-sc .pp-sc-to-teal,
+.pp-tg .pp-sc-to-teal {
+  --pp-sc-colour-2: #33bab1;
+}
+.pp-sc .pp-sc-to-olive,
+.pp-tg .pp-sc-to-olive {
+  --pp-sc-colour-2: #a3b367;
+}
+.pp-sc .pp-sc-to-blue,
+.pp-tg .pp-sc-to-blue {
+  --pp-sc-colour-2: #55abe5;
+}
+.pp-sc .pp-sc-to-purple,
+.pp-tg .pp-sc-to-purple {
+  --pp-sc-colour-2: #a895e2;
+}
+.pp-sc .pp-sc-to-maroon,
+.pp-tg .pp-sc-to-maroon {
+  --pp-sc-colour-2: #e48bb5;
+}
+.pp-sc .pp-sc-to-steel,
+.pp-tg .pp-sc-to-steel {
+  --pp-sc-colour-2: #b9c0cb;
+}
+.pp-sc .pp-sc-to-dark-steel,
+.pp-tg .pp-sc-to-dark-steel {
+  --pp-sc-colour-2: #4c596e;
+}
+.pp-sc .pp-sc-to-gray,
+.pp-tg .pp-sc-to-gray {
+  --pp-sc-colour-2: #ababab;
+}
+.pp-sc .pp-sc-to-dark-gray,
+.pp-tg .pp-sc-to-dark-gray {
+  --pp-sc-colour-2: #666666;
+}
+.pp-sc .pp-sc-to-black,
+.pp-tg .pp-sc-to-black {
+  --pp-sc-colour-2: #474747;
+}
+.pp-sc .pp-sc-to-dark-red,
+.pp-tg .pp-sc-to-dark-red {
+  --pp-sc-colour-2: #910a19;
+}
+.pp-sc .pp-sc-to-dark-orange,
+.pp-tg .pp-sc-to-dark-orange {
+  --pp-sc-colour-2: #ce4b28;
+}
+.pp-sc .pp-sc-to-dark-peach,
+.pp-tg .pp-sc-to-dark-peach {
+  --pp-sc-colour-2: #a47332;
+}
+.pp-sc .pp-sc-to-dark-yellow,
+.pp-tg .pp-sc-to-dark-yellow {
+  --pp-sc-colour-2: #b0a923;
+}
+.pp-sc .pp-sc-to-dark-green,
+.pp-tg .pp-sc-to-dark-green {
+  --pp-sc-colour-2: #026802;
+}
+.pp-sc .pp-sc-to-dark-teal,
+.pp-tg .pp-sc-to-dark-teal {
+  --pp-sc-colour-2: #1c6367;
+}
+.pp-sc .pp-sc-to-dark-olive,
+.pp-tg .pp-sc-to-dark-olive {
+  --pp-sc-colour-2: #5c6a22;
+}
+.pp-sc .pp-sc-to-dark-blue,
+.pp-tg .pp-sc-to-dark-blue {
+  --pp-sc-colour-2: #254069;
+}
+.pp-sc .pp-sc-to-dark-purple,
+.pp-tg .pp-sc-to-dark-purple {
+  --pp-sc-colour-2: #562685;
+}
+.pp-sc .pp-sc-to-dark-maroon,
+.pp-tg .pp-sc-to-dark-maroon {
+  --pp-sc-colour-2: #80275d;
+}
+.pp-sc .rbc-event.pp-sc-grad:not(.rbc-selected),
+.pp-tg-bar.pp-sc-grad:not(.pp-tg-selected):not(.pp-tg-travel) {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--pp-sc-colour) 20%, var(--pp-surface)),
+    color-mix(in srgb, var(--pp-sc-colour-2) 20%, var(--pp-surface))
+  );
+}

@@ -1,0 +1,58 @@
+/* Drag and resize styles for react-big-calendar dnd addon */
+.rbc-addons-dnd .rbc-addons-dnd-dragged-event {
+  opacity: 0.3;
+}
+
+.rbc-addons-dnd.rbc-addons-dnd-is-dragging
+  .rbc-event:not(.rbc-addons-dnd-dragged-event):not(.rbc-addons-dnd-drag-preview) {
+  opacity: 0.6;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-over {
+  background: color-mix(in srgb, var(--pp-accent) 22%, transparent);
+  outline: 2px dashed var(--pp-accent);
+  outline-offset: -2px;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-row-body {
+  position: relative;
+}
+
+/* The live copy of a bar being dragged or resized stays on the bar's own line (see useDragRowTop.ts) */
+.rbc-addons-dnd .rbc-addons-dnd-drag-row {
+  position: absolute;
+  inset: var(--pp-sc-drag-top, 0) 0 auto;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resizable {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-anchor {
+  position: absolute;
+  top: 3px;
+  bottom: 0;
+  width: 8px;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-anchor:first-child {
+  left: 0;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-anchor:last-child {
+  right: 0;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-icon {
+  display: block;
+  opacity: 0;
+  height: 10px;
+  border-left: 3px double var(--pp-text);
+  cursor: ew-resize;
+}
+
+.rbc-addons-dnd .rbc-event:hover .rbc-addons-dnd-resize-ew-icon {
+  opacity: 1;
+}

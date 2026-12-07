@@ -1,0 +1,48 @@
+@import "./field/select.css";
+@import "./motion/motion.css";
+@import "./theme/theme.css";
+@import "./responsive/responsive.css";
+/* Design tokens of the UI components. Colours follow Fluent, the model-driven app's design system.
+   Set these in a feature's page.css to restyle one page. */
+:root {
+  font-size: clamp(14px, 13.54px + 0.128vw, 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --pp-text: #323130;
+  --pp-muted: #605e5c;
+  --pp-border: #8a8886;
+  --pp-accent: #0f6cbd;
+  /* The text on something filled with the accent (a button, a badge, the chosen segment). */
+  --pp-on-accent: #ffffff;
+  --pp-error: #a4262c;
+  --pp-success: #107c10;
+  --pp-warning: #8a5a00;
+  --pp-surface: #ffffff;
+  --pp-surface-alt: #f3f2f1;
+  --pp-chart-1: #0f6cbd;
+  --pp-chart-2: #107c10;
+  --pp-chart-3: #c19c00;
+  --pp-chart-4: #a4262c;
+  --pp-chart-5: #8764b8;
+  --pp-chart-6: #038387;
+  /* Fluid sizes. Each is a straight line between two design widths, held flat outside them:
+       value = low + (high - low) * (width - from) / (to - from), written as clamp(low, a + b * vw, high) with
+       b = 100 * (high - low) / (to - from) and a = low - b * from / 100.
+       The text is 14px at 360px wide (a phone) and 16px at 1920px (a large desktop): 13.54px + 0.128vw.
+       The gap is 10px at 360px and 14px at 1000px: 7.75px + 0.625vw.
+       The page padding is 8px (sides) and 10px (top) at 360px, 20px and 16px from 1100px. */
+  --pp-gap: clamp(10px, 7.75px + 0.625vw, 14px);
+  --pp-pad-x: clamp(8px, 2.16px + 1.62vw, 20px);
+  --pp-pad-y: clamp(10px, 7.08px + 0.81vw, 16px);
+  /* The font of the model-driven app that hosts the page (Segoe UI), so the page matches the app around it. */
+  --pp-font:
+    "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Buttons, fields and dialogs do not inherit the page font by default. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

@@ -1,0 +1,23 @@
+.pp-badge {
+  --pp-badge-colour: var(--pp-muted);
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--pp-badge-colour);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pp-badge-colour) 10%, var(--pp-surface));
+  color: var(--pp-badge-colour);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.pp-badge.pp-accent {
+  --pp-badge-colour: var(--pp-accent);
+}
+.pp-badge.pp-success {
+  --pp-badge-colour: var(--pp-success);
+}
+.pp-badge.pp-warning {
+  --pp-badge-colour: var(--pp-warning);
+}
+.pp-badge.pp-error {
+  --pp-badge-colour: var(--pp-error);
+}

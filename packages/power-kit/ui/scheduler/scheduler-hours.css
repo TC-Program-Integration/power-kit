@@ -1,0 +1,81 @@
+/* The hour grid of the week and day views: all 24 hours, with the working day (the `pp-sc-work` slots) on the page
+   colour and the rest of the day shaded, so the user sees at a glance what is inside the working hours. */
+.pp-sc-hours .rbc-time-content {
+  display: flex;
+  flex: none;
+  height: 500px;
+  overflow-y: auto;
+  border-top: 2px solid var(--pp-border);
+}
+.rbc-time-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.rbc-time-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: none;
+  width: 64px;
+  min-width: 64px;
+  background: var(--pp-surface-alt);
+}
+.rbc-timeslot-group {
+  display: flex;
+  flex-direction: column;
+  min-height: 40px;
+  border-bottom: 1px solid var(--pp-sc-line);
+}
+.rbc-time-slot {
+  flex: 1 0 0;
+  min-height: 0;
+}
+.rbc-time-gutter .rbc-time-slot {
+  padding: 2px 8px;
+  font-size: calc(12 / 14 * 1rem);
+  color: var(--pp-muted);
+  text-align: right;
+}
+.rbc-time-gutter .pp-sc-work {
+  font-weight: 600;
+  color: var(--pp-text);
+}
+.rbc-day-slot {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 0;
+}
+.rbc-day-slot + .rbc-day-slot {
+  border-left: 1px solid var(--pp-sc-line);
+}
+.rbc-day-slot .rbc-events-container {
+  position: absolute;
+  inset: 0;
+}
+.rbc-day-slot .pp-sc-off {
+  background: color-mix(in srgb, var(--pp-muted) 11%, var(--pp-surface));
+  transition: background-color var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+.rbc-day-slot .pp-sc-work {
+  background: var(--pp-surface);
+  transition: background-color var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+.rbc-day-slot .pp-sc-work:hover {
+  background: color-mix(in srgb, var(--pp-accent) 8%, var(--pp-surface));
+}
+.rbc-day-slot.rbc-today .pp-sc-work {
+  background: color-mix(in srgb, var(--pp-accent) 6%, var(--pp-surface));
+}
+.rbc-day-slot.rbc-today .pp-sc-off {
+  background: color-mix(in srgb, var(--pp-accent) 10%, color-mix(in srgb, var(--pp-muted) 11%, var(--pp-surface)));
+}
+/* The edge of the working day: a stronger line where it starts and where it ends. */
+.rbc-day-slot .pp-sc-work-first,
+.rbc-time-gutter .pp-sc-work-first {
+  box-shadow: inset 0 2px 0 var(--pp-accent);
+}
+.rbc-day-slot .pp-sc-work-last,
+.rbc-time-gutter .pp-sc-work-last {
+  box-shadow: inset 0 -2px 0 var(--pp-accent);
+}

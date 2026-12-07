@@ -1,0 +1,68 @@
+[project]
+name = "power-kit-repo"
+version = "2.4.0"
+description = "The repository of the Power Platform kit packages: the Python tooling for power-flowkit (packages/flowkit)."
+requires-python = ">=3.10"
+dependencies = ["power-flowkit"]
+
+[dependency-groups]
+# Checks that run before a change is pushed: formatting, lint, types.
+dev = [
+  "black==26.5.1",
+  "pyright==1.1.414",
+  "ruff>=0.15",
+]
+
+[tool.uv]
+# The repository itself is not a package: uv installs the groups and the workspace member.
+package = false
+default-groups = ["dev"]
+
+[tool.uv.workspace]
+members = ["packages/flowkit"]
+
+[tool.uv.sources]
+power-flowkit = { workspace = true }
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]
+
+[tool.pyright]
+include = ["packages/flowkit"]
+exclude = ["**/dist", "**/.venv", "**/__pycache__"]
+executionEnvironments = [{ root = "packages/flowkit/tests", extraPaths = ["packages/flowkit"] }]
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["**/dist"]
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "F",    # pyflakes: unused imports, undefined names
+  "I",    # isort: import order
+  "B",    # bugbear: likely bugs
+  "UP",   # pyupgrade: modern syntax
+  "SIM",  # simplifications
+  "C4",   # comprehensions
+  "RUF",  # ruff's own rules
+  "D",    # docstrings: every module, class, function and method needs one
+]
+ignore = [
+  "E501",  # line length is Black's job (it leaves long strings alone on purpose)
+  "D401",  # "imperative mood" would rewrite docstrings that read well as they are
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are named after what they check; their docstrings would repeat the name.
+"packages/flowkit/tests/**" = ["D102", "D103"]

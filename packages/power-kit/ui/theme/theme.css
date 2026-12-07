@@ -1,0 +1,56 @@
+/* Themes: the same tokens in other values, set on the root element from the user's preferences (data-theme, data-contrast,
+   data-focus: see preferences/preferences.ts). Everything else in the kit is drawn from the tokens, so a theme is only
+   this file. Dark and high contrast apply on screen only: a printout is always the light, standard one. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --pp-text: #f3f2f1;
+    --pp-muted: #c8c6c4;
+    --pp-border: #8a8886;
+    --pp-accent: #479ef5;
+    --pp-on-accent: #1b1a19;
+    --pp-error: #f1707b;
+    --pp-success: #92c353;
+    --pp-warning: #f7c46c;
+    --pp-surface: #1f1e1d;
+    --pp-surface-alt: #2b2a29;
+    --pp-chart-1: #479ef5;
+    --pp-chart-2: #92c353;
+    --pp-chart-3: #e8c33e;
+    --pp-chart-4: #f1707b;
+    --pp-chart-5: #b49ee0;
+    --pp-chart-6: #3dc2c6;
+  }
+
+  /* High contrast: black on white, dark borders, and darker colours that still read as themselves. */
+  :root[data-contrast="high"] {
+    --pp-text: #000000;
+    --pp-muted: #323130;
+    --pp-border: #323130;
+    --pp-accent: #004578;
+    --pp-error: #750b1c;
+    --pp-success: #0b5a0b;
+    --pp-warning: #5c3c00;
+    --pp-surface: #ffffff;
+    --pp-surface-alt: #edebe9;
+  }
+  :root[data-theme="dark"][data-contrast="high"] {
+    --pp-text: #ffffff;
+    --pp-muted: #e1dfdd;
+    --pp-border: #c8c6c4;
+    --pp-accent: #6cb8ff;
+    --pp-on-accent: #000000;
+    --pp-error: #ff99a4;
+    --pp-success: #b5e07a;
+    --pp-warning: #ffd98a;
+    --pp-surface: #000000;
+    --pp-surface-alt: #1f1e1d;
+  }
+
+  /* Strong focus: a thick ring with a halo, so the place the keyboard is at is never in doubt. */
+  :root[data-focus="strong"] :focus-visible {
+    outline: 3px solid var(--pp-accent) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--pp-accent) 30%, transparent) !important;
+  }
+}

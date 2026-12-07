@@ -1,0 +1,46 @@
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--pp-text);
+}
+.pp-table caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-weight: 600;
+}
+.pp-table th,
+.pp-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--pp-surface-alt);
+  text-align: left;
+}
+.pp-table thead th {
+  border-bottom: 1px solid var(--pp-border);
+  color: var(--pp-muted);
+  font-weight: 600;
+}
+.pp-table .pp-right {
+  text-align: right;
+}
+.pp-table tbody tr:hover,
+.pp-table tr.pp-selected {
+  background: var(--pp-surface-alt);
+}
+.pp-table-check {
+  width: 1%;
+}
+.pp-table-sort {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pp-table-sort:focus-visible {
+  outline: 2px solid var(--pp-accent);
+}
+.pp-table-empty {
+  color: var(--pp-muted);
+  text-align: center;
+}

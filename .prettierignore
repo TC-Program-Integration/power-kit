@@ -1,0 +1,10 @@
+node_modules/
+dist/
+pnpm-lock.yaml
+test/.coverage/
+# Not web code: Python (Black) and Markdown
+packages/flowkit/
+**/*.md
+.github/
+.venv/
+uv.lock

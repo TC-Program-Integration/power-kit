@@ -1,0 +1,36 @@
+.pp-page {
+  display: grid;
+  gap: var(--pp-gap);
+  padding: var(--pp-pad-y) var(--pp-pad-x);
+  max-width: 760px;
+  font: 1rem/1.4 var(--pp-font);
+  color: var(--pp-text);
+  background: var(--pp-surface);
+}
+
+/* Buttons in the title row (the page's titleActions) share the first row with the heading, at its right end and
+   centred on it; everything else spans the whole width. */
+.pp-page {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.pp-page > * {
+  grid-column: 1 / -1;
+}
+.pp-page > h1 {
+  grid-column: 1;
+}
+.pp-page > .pp-page-actions {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  gap: 8px;
+  align-items: center;
+  align-self: center;
+}
+/* The page's title is a line of the tool, not a poster: the model-driven app around it already says where you are. */
+.pp-page > h1 {
+  margin: 0;
+  font-size: calc(20 / 14 * 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+}

@@ -1,0 +1,131 @@
+/* Responsive behaviour of the kit, for the devices a team really has: a mouse on a laptop, a finger or a pen on a Surface,
+   a thumb on a phone. A web resource runs in an iframe, so these media queries see the width of its pane.
+   Widths: 800px (side panels become sheets, tables become cards), 600px (dialogs become sheets), 480px (icons only).
+   See also useFormFactor.ts, which has the same widths for the code. */
+:root {
+  /* The smallest size of something to press: 32px for a mouse, 44px for a finger or a pen (WCAG 2.5.5, Fluent). */
+  --pp-target: 32px;
+}
+@media (pointer: coarse) {
+  :root {
+    --pp-target: 44px;
+  }
+  /* A phone zooms into a field whose text is smaller than 16px; keep it from doing that. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* A press is a press: no waiting to see whether it is a double tap, and no grey flash on iOS. */
+button,
+select,
+input,
+textarea,
+[role="radio"],
+[role="tab"],
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Nothing here waits for a hover that a finger cannot do: what appears on hover is always there. */
+@media (hover: none) {
+  .pp-tg-handle::after {
+    opacity: 0.9;
+  }
+  .pp-sc .rbc-event:hover,
+  .pp-tg-bar:hover {
+    box-shadow: none;
+  }
+}
+
+/* Under a notch, a rounded corner or the home bar. */
+.pp-page {
+  padding-right: max(var(--pp-pad-x), env(safe-area-inset-right));
+  padding-bottom: max(var(--pp-pad-y), env(safe-area-inset-bottom));
+  padding-left: max(var(--pp-pad-x), env(safe-area-inset-left));
+}
+
+/* A dialog on a narrow screen is a sheet from the bottom: full width, as tall as it needs, never taller than the screen. */
+@media (max-width: 599px) {
+  .pp-dialog-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .pp-dialog,
+  .pp-dialog.pp-modal,
+  .pp-dialog.pp-modal.pp-modal-wide {
+    width: 100%;
+    max-height: 92dvh;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+/* Buttons that show an icon and a word show only the icon where there is no room (the word stays as the name). */
+@media (max-width: 479px) {
+  .pp-segment:has(> svg) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pp-segmented-label {
+    display: none;
+  }
+}
+
+/* Tables become cards where they would be wider than the screen: one card for each row, with the name of each column
+   in front of its value, and the headings as a row of buttons that still sort. */
+@media (max-width: 719px) {
+  .pp-table,
+  .pp-table tbody,
+  .pp-table tr,
+  .pp-table td {
+    display: block;
+  }
+  .pp-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-bottom: 8px;
+  }
+  .pp-table thead th {
+    padding: 2px 4px;
+    border: 0;
+  }
+  .pp-table tbody tr {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--pp-surface-alt);
+    border-radius: 6px;
+  }
+  .pp-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(78px, 34%) minmax(0, 1fr);
+    gap: 8px;
+    padding: 3px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .pp-table tbody td::before {
+    content: attr(data-label);
+    font-size: calc(12 / 14 * 1rem);
+    font-weight: 600;
+    color: var(--pp-muted);
+  }
+  .pp-table tbody td:empty {
+    display: none;
+  }
+  .pp-table tbody td:first-child {
+    display: block;
+    padding-bottom: 6px;
+    font-weight: 600;
+  }
+  .pp-table tbody td:first-child::before {
+    display: none;
+  }
+}

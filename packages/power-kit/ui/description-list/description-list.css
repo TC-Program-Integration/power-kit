@@ -1,0 +1,17 @@
+.pp-dl {
+  display: grid;
+  gap: var(--pp-gap);
+  margin: 0;
+}
+.pp-dl.pp-two-columns {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.pp-dl-item dt {
+  color: var(--pp-muted);
+  font-size: 0.85em;
+}
+.pp-dl-item dd {
+  margin: 2px 0 0;
+  color: var(--pp-text);
+  overflow-wrap: anywhere;
+}

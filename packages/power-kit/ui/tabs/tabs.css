@@ -1,0 +1,27 @@
+.pp-tab-list {
+  display: flex;
+  gap: 4px;
+  margin-bottom: var(--pp-gap);
+  border-bottom: 1px solid var(--pp-border);
+  overflow-x: auto;
+}
+.pp-tab {
+  font: inherit;
+  min-height: var(--pp-target);
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--pp-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pp-tab[aria-selected="true"] {
+  border-bottom-color: var(--pp-accent);
+  color: var(--pp-text);
+  font-weight: 600;
+}
+.pp-tab:focus-visible {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: -2px;
+}

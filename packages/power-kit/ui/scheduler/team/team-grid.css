@@ -1,0 +1,114 @@
+/* The team grid: a row for each person, a column for each day, bars in lanes. Colours, borders and fonts come only
+   from the --pp-* tokens; the text on a bar is --pp-text on a light tint, so contrast stays above WCAG AA. Where a bar
+   sits comes from the pp-tg-c<column>, pp-tg-s<span> and pp-tg-l<lane> classes (see team-grid-cols.css and -spans.css). */
+.pp-tg {
+  display: grid;
+  gap: 8px;
+  font: 1rem/1.4 var(--pp-font);
+  color: var(--pp-text);
+}
+
+.pp-tg-grid {
+  overflow-x: auto;
+  border: 1px solid var(--pp-border);
+  border-radius: 4px;
+  background: var(--pp-surface);
+}
+
+.pp-tg-d7 {
+  --pp-tg-days: 7;
+}
+
+.pp-tg-d14 {
+  --pp-tg-days: 14;
+}
+
+.pp-tg-d28 {
+  --pp-tg-days: 28;
+}
+
+.pp-tg {
+  /* Fluid, as straight lines between design widths (see tokens.css): the name column is 88px at 360px wide and 140px from
+     640px; a day column is at least 28px at 360px and 36px from 1100px. A grid wider than the screen scrolls sideways. */
+  --pp-tg-name: clamp(88px, 21.14px + 18.57vw, 140px);
+  --pp-tg-col: clamp(28px, 24.1px + 1.08vw, 36px);
+}
+
+.pp-tg-row {
+  background: var(--pp-surface);
+  display: grid;
+  grid-template-columns: var(--pp-tg-name) minmax(0, 1fr);
+  min-width: calc(var(--pp-tg-name) + var(--pp-tg-days) * var(--pp-tg-col));
+  border-top: 1px solid var(--pp-border);
+}
+
+.pp-tg-head {
+  border-top: 0;
+  background: var(--pp-surface-alt);
+  font-weight: 600;
+}
+
+/* A name stays in view while the days scroll sideways under it. */
+.pp-tg-name {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background: inherit;
+  padding: 6px 8px;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-weight: 600;
+  border-right: 1px solid var(--pp-border);
+}
+
+.pp-tg-cells,
+.pp-tg-bars {
+  display: grid;
+  grid-template-columns: repeat(var(--pp-tg-days), minmax(0, 1fr));
+}
+
+.pp-tg-day {
+  padding: 6px 2px;
+  font-size: calc(12 / 14 * 1rem);
+  text-align: center;
+  border-left: 1px solid var(--pp-border);
+}
+
+.pp-tg-body {
+  position: relative;
+  display: grid;
+}
+
+.pp-tg-body > * {
+  grid-area: 1 / 1;
+}
+
+.pp-tg-cell {
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--pp-border);
+}
+
+.pp-tg-weekend {
+  background: var(--pp-surface-alt);
+}
+
+.pp-tg-today {
+  background: color-mix(in srgb, var(--pp-accent) 10%, var(--pp-surface));
+}
+
+.pp-tg-bars {
+  grid-auto-rows: 26px;
+  gap: 2px 0;
+  align-content: start;
+  padding: 3px 0;
+  pointer-events: none;
+}
+
+.pp-tg-weeks {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}

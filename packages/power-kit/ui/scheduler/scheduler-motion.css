@@ -1,0 +1,149 @@
+/* The feel of the calendar: bars answer the pointer with a shadow, a bar that becomes pending settles in,
+   the days a drop can land on light up, and a view fades in when it is switched. Meaning is
+   never carried by movement alone (the dashed edge and the word Pending stay). */
+@keyframes pp-sc-settle {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes pp-sc-view {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pp-sc .rbc-event,
+.pp-tg-bar {
+  transition:
+    box-shadow var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* A bar answers the pointer with a shadow only: lifting it would move it from under the pointer, and at its lower edge
+   that makes it flicker between lifted and not. */
+.pp-sc .rbc-event:hover,
+.pp-tg-bar:hover {
+  box-shadow: 0 3px 8px rgb(0 0 0 / 22%);
+}
+
+.pp-sc .rbc-event.pp-sc-pending,
+.pp-tg-pending {
+  animation: pp-sc-settle var(--pp-slow, 0.3s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.rbc-addons-dnd-dragged-event {
+  opacity: 0.4;
+}
+
+.pp-sc .rbc-addons-dnd-drag-over,
+.pp-tg-cell.pp-tg-over {
+  background: color-mix(in srgb, var(--pp-accent) 16%, var(--pp-surface));
+}
+
+.pp-tg-cell {
+  transition: background-color var(--pp-fast, 0.12s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* A view fades in when it is switched (the body is mounted again for each view, not after each drop). */
+.pp-sc-body,
+.pp-tg-grid {
+  animation: pp-sc-view var(--pp-slow, 0.3s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pp-sc .rbc-day-bg,
+.pp-sc .rbc-header {
+  transition: background-color var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-sc *,
+  .pp-tg * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Only the month's own height and rows never ease (see scheduler-month.css); the resource header of the bands does. */
+.pp-sc-bands .rbc-time-view-resources .rbc-time-header-content {
+  transition: height var(--pp-slow, 0.3s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* The remaining interactions ease too: the crowded-day button and its list, the entry buttons, the backlog chips, and the
+   grip on the edges of a bar (it fades in instead of appearing). */
+.pp-sc-more-button,
+.pp-sc-more-close,
+.pp-sc-more-item,
+.pp-sc-event-button,
+.pp-sc-backlog-item,
+.pp-tg-button {
+  transition:
+    color var(--pp-fast, 0.12s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--pp-fast, 0.12s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--pp-fast, 0.12s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    transform var(--pp-fast, 0.12s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pp-sc-more-button:active,
+.pp-sc-more-item:active,
+.pp-sc-backlog-item:active {
+  transform: scale(0.97);
+}
+
+.pp-sc-more-item:hover {
+  background: color-mix(in srgb, var(--pp-sc-colour) 28%, var(--pp-surface));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+}
+
+.pp-sc-more-close:hover {
+  background: var(--pp-surface);
+}
+
+.pp-sc-backlog-item:hover {
+  background: var(--pp-surface);
+  border-color: var(--pp-accent);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+}
+
+.pp-sc .rbc-event,
+.pp-tg-bar {
+  transition:
+    box-shadow var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1)),
+    outline-color var(--pp-base, 0.2s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pp-sc .rbc-addons-dnd-resize-ew-icon {
+  transition: opacity var(--pp-fast, 0.12s) var(--pp-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-sc-more-button,
+  .pp-sc-more-close,
+  .pp-sc-more-item,
+  .pp-sc-event-button,
+  .pp-sc-backlog-item,
+  .pp-tg-button {
+    transition: none;
+  }
+  .pp-sc-more-button:active,
+  .pp-sc-more-item:active,
+  .pp-sc-backlog-item:active {
+    transform: none;
+  }
+}

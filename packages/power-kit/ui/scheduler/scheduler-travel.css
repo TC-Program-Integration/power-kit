@@ -1,0 +1,142 @@
+/* Travel days are the lighter ends of the same bar as the visit: always on its row, next to it. The ends wash the bar's colour out and are separated from the visit by a dashed line. */
+/* The parts sit on a grid of one equal track per day, so every edge falls on the day lines whatever the padding of the
+   parts. The grid reaches over the bar's own border (the coloured left edge) so the tracks match the days. */
+.pp-sc-segs {
+  display: grid;
+  min-width: 0;
+  margin: 0 -1px 0 -5px;
+}
+.rbc-event-continues-prior .pp-sc-segs {
+  margin-left: -1px;
+}
+.pp-sc-pending .pp-sc-segs {
+  margin-right: -2px;
+}
+.pp-sc-seg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 24px;
+  font-size: calc(12 / 14 * 1rem);
+  line-height: 24px;
+}
+.pp-sc-seg-travel {
+  padding: 0 6px;
+  background: color-mix(in srgb, var(--pp-surface) 62%, transparent);
+}
+.pp-sc-seg-travel:first-child {
+  border-right: 1px dashed color-mix(in srgb, var(--pp-sc-colour) 55%, var(--pp-surface));
+}
+.pp-sc-seg-travel:last-child:not(:first-child) {
+  border-left: 1px dashed color-mix(in srgb, var(--pp-sc-colour) 55%, var(--pp-surface));
+}
+.pp-sc-seg-travel:first-child:last-child {
+  border-right: 0;
+}
+.pp-sc-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.pp-sc-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pp-sc-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pp-sc-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pp-sc-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.pp-sc-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.pp-sc-cols-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.pp-sc-cols-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.pp-sc-cols-9 {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.pp-sc-cols-10 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.pp-sc-cols-11 {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+.pp-sc-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.pp-sc-cols-13 {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+.pp-sc-cols-14 {
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+}
+.pp-sc-span-1 {
+  grid-column: span 1;
+}
+.pp-sc-span-2 {
+  grid-column: span 2;
+}
+.pp-sc-span-3 {
+  grid-column: span 3;
+}
+.pp-sc-span-4 {
+  grid-column: span 4;
+}
+.pp-sc-span-5 {
+  grid-column: span 5;
+}
+.pp-sc-span-6 {
+  grid-column: span 6;
+}
+.pp-sc-span-7 {
+  grid-column: span 7;
+}
+.pp-sc-span-8 {
+  grid-column: span 8;
+}
+.pp-sc-span-9 {
+  grid-column: span 9;
+}
+.pp-sc-span-10 {
+  grid-column: span 10;
+}
+.pp-sc-span-11 {
+  grid-column: span 11;
+}
+.pp-sc-span-12 {
+  grid-column: span 12;
+}
+.pp-sc-span-13 {
+  grid-column: span 13;
+}
+.pp-sc-span-14 {
+  grid-column: span 14;
+}
+
+/* Travel is a quiet band, not a second bar: the airplane says it, and the word only shows where there are three or more
+   days of room (a day or two of travel with the word on it was the loudest thing in the month). The band is a light
+   hatch, so it reads as "the time around the visit". */
+.pp-sc-seg-travel {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--pp-sc-colour) 12%, transparent) 5px 7px
+  );
+}
+.pp-sc-seg-travel.pp-sc-span-1 .pp-sc-travel-word,
+.pp-sc-seg-travel.pp-sc-span-2 .pp-sc-travel-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pp-sc-seg-travel .pp-sc-travel-icon {
+  opacity: 0.6;
+}

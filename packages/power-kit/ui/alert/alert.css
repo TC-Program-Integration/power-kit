@@ -1,0 +1,19 @@
+.pp-alert {
+  --pp-alert-colour: var(--pp-accent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--pp-alert-colour);
+  background: color-mix(in srgb, var(--pp-alert-colour) 8%, var(--pp-surface));
+  color: var(--pp-text);
+}
+.pp-alert.pp-success {
+  --pp-alert-colour: var(--pp-success);
+}
+.pp-alert.pp-warning {
+  --pp-alert-colour: var(--pp-warning);
+}
+.pp-alert.pp-error {
+  --pp-alert-colour: var(--pp-error);
+}

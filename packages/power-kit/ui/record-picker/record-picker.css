@@ -1,0 +1,39 @@
+.pp-record-picker {
+  width: min(600px, 85vw);
+  max-height: 80vh;
+  border: 1px solid var(--pp-border);
+  border-radius: 6px;
+  padding: 24px;
+  font: 1rem/1.5 var(--pp-font);
+}
+.pp-record-picker::backdrop {
+  background: #0006;
+}
+.pp-record-picker form {
+  display: flex;
+  gap: 12px;
+}
+.pp-record-picker input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+}
+.pp-record-picker button {
+  font: inherit;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.pp-record-picker-results {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pp-record-picker-results button {
+  text-align: left;
+  color: var(--pp-accent);
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-surface-alt);
+}
+.pp-record-picker [hidden] {
+  display: none;
+}
