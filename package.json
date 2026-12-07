@@ -25,7 +25,7 @@
     "check:web": "pnpm format:check && pnpm lint && pnpm type-check && pnpm test:coverage",
     "check:py": "pnpm format:py:check && pnpm lint:py && pnpm type-check:py && pnpm test:py",
     "build": "pnpm --filter @tc-program-integration/power-kit pack --pack-destination dist && uv build --package power-flowkit --clear -o packages/flowkit/dist",
-    "version": "node tools/sync-version.mjs && uv lock && git add packages uv.lock"
+    "version": "node tools/sync-version.mjs && uv lock && git add packages uv.lock pyproject.toml"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
