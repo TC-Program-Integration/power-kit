@@ -1,6 +1,6 @@
 {
   "name": "power-kit-repo",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "private": true,
   "description": "Source of the Power Platform kit packages: @tc-program-integration/power-kit (npm) and power-flowkit (PyPI).",
   "type": "module",

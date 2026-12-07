@@ -1,6 +1,6 @@
 [project]
 name = "power-kit-repo"
-version = "2.4.1"
+version = "2.5.0"
 description = "The repository of the Power Platform kit packages: the Python tooling for power-flowkit (packages/flowkit)."
 requires-python = ">=3.10"
 dependencies = ["power-flowkit"]

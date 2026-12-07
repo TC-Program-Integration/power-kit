@@ -1,6 +1,6 @@
 {
   "name": "@tc-program-integration/power-kit",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "The shared web kit of the Power Platform starter: the core (Xrm, Web API, metadata, dialogs, saving), the bilingual React UI kit and the schema builders, as TypeScript source for esbuild.",
   "type": "module",
   "license": "MIT",

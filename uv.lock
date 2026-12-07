@@ -128,12 +128,12 @@ wheels = [
 
 [[package]]
 name = "power-flowkit"
-version = "2.4.1"
+version = "2.5.0"
 source = { editable = "packages/flowkit" }
 
 [[package]]
 name = "power-kit-repo"
-version = "2.4.1"
+version = "2.5.0"
 source = { virtual = "." }
 dependencies = [
     { name = "power-flowkit" },
