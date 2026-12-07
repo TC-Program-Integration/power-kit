@@ -2,14 +2,14 @@
 
 A change to the kit always takes the same road, even when only one project needs it today:
 
-1. **Here**: change the code in `packages/power-kit` (`core/`, `ui/`, `schema-dsl/`) or `packages/flowkit`, with a test
-   (`test/unit/...` for the web package, `packages/flowkit/tests/...` for flowkit). `pnpm check` must pass. Open a pull
-   request; CI runs the same checks.
+1. **Here**: change the code in `core/`, `ui/` or `schema-dsl/`, with a test in `test/unit/...`. `pnpm check` must
+   pass. Open a pull request; CI runs the same checks. (A change to flowkit goes to
+   [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit).)
 2. **Release**: once merged, `pnpm version patch` (a fix) or `minor` (an addition), then `git push --follow-tags`.
-   GitHub publishes both packages.
-3. **The starter**: raise the versions it uses (`package.json`, `pyproject.toml`). A new UI component also gets a
-   panel in the starter's showcase and a row in the guide's reference.
-4. **A project**: `pnpm kit:update`, then `pnpm install` and `uv sync`; then use the change.
+   GitHub publishes to npm.
+3. **The starter**: raise the version it uses in `package.json`. A new UI component also gets a panel in the
+   starter's showcase and a row in the guide's reference.
+4. **A project**: `pnpm kit:update`, then `pnpm install`; then use the change.
 
 Never copy the code into a project or patch the installed package: the projects' boundary tests fail on both.
 

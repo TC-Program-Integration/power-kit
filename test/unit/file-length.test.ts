@@ -41,7 +41,7 @@ function files(dir: string): string[] {
 
 describe("file length", () => {
   it(`keeps every file at ${MAX_LINES} lines or fewer`, () => {
-    const roots = ["packages", "test", "tools", ".github"]
+    const roots = ["core", "ui", "schema-dsl", "types", "test", "tools", ".github"]
       .map((dir) => path.resolve(dir))
       .filter((dir) => fs.existsSync(dir));
     const rootFiles = fs

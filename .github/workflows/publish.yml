@@ -1,9 +1,7 @@
-# Publishes both packages when a version tag is pushed (pnpm version patch|minor, then git push --follow-tags):
-#   @tc-program-integration/power-kit  to npm   (packages/power-kit)
-#   power-flowkit                      to PyPI  (packages/flowkit)
-# It checks first (the tag matches both versions, then every check), then publishes each package in its own job with
-# trusted publishing: npm and PyPI trust this workflow file of this repository, so no token is stored. A version
-# already published is skipped, so a re-run is safe (Actions > Publish > Run workflow, on the tag).
+# Publishes @tc-program-integration/power-kit to npm when a version tag is pushed (pnpm version patch|minor, then
+# git push --follow-tags): the tag must match package.json, every check runs, then the package is published with
+# trusted publishing (npm trusts this workflow file of this repository, so no token is stored). A version already
+# published is skipped, so a re-run is safe (Actions > Publish > Run workflow, on the tag).
 name: Publish
 
 on:
@@ -15,12 +13,13 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: The tag matches, every check passes
+  publish:
+    name: Check and publish to npm
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    outputs:
-      version: ${{ steps.version.outputs.version }}
+    permissions:
+      contents: read
+      id-token: write # the OIDC token npm trusts
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -28,37 +27,18 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - uses: astral-sh/setup-uv@v6
+          registry-url: https://registry.npmjs.org
       - id: version
-        name: The tag matches both packages
+        name: The tag matches package.json
         run: |
           version="$(node -p "require('./package.json').version")"
           test "v$version" = "${GITHUB_REF_NAME}"
-          test "$(node -p "require('./packages/power-kit/package.json').version")" = "$version"
-          grep -q "^version = \"$version\"" packages/flowkit/pyproject.toml
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - run: pnpm install --frozen-lockfile
-      - run: uv sync --frozen
       - run: pnpm check
-
-  npm:
-    name: npm
-    needs: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write # the OIDC token npm trusts
-    env:
-      VERSION: ${{ needs.check.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
       - name: Publish (trusted publishing needs npm 11.5.1 or later)
-        working-directory: packages/power-kit
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           npm install -g npm@11
           if npm view "@tc-program-integration/power-kit@$VERSION" version >/dev/null 2>&1; then
@@ -66,19 +46,3 @@ jobs:
           else
             npm publish --access public
           fi
-
-  pypi:
-    name: PyPI
-    needs: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write # the OIDC token PyPI trusts
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - name: Build and publish
-        run: |
-          uv build --package power-flowkit --clear -o packages/flowkit/dist
-          uv publish --trusted-publishing always --check-url https://pypi.org/simple/ packages/flowkit/dist/*

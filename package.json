@@ -1,9 +1,52 @@
 {
-  "name": "power-kit-repo",
+  "name": "@tc-program-integration/power-kit",
   "version": "2.5.0",
-  "private": true,
-  "description": "Source of the Power Platform kit packages: @tc-program-integration/power-kit (npm) and power-flowkit (PyPI).",
+  "description": "The shared web kit of the Power Platform starter: the core (Xrm, Web API, metadata, dialogs, saving), the bilingual React UI kit and the schema builders, as TypeScript source for esbuild.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TC-Program-Integration/power-kit.git"
+  },
+  "homepage": "https://tc-program-integration.github.io/docs/guide/",
+  "keywords": [
+    "power-platform",
+    "dataverse",
+    "model-driven",
+    "web-resources",
+    "react"
+  ],
+  "files": [
+    "core",
+    "ui",
+    "schema-dsl",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./core": "./core/index.ts",
+    "./ui": "./ui/index.ts",
+    "./schema-dsl": "./schema-dsl/index.ts",
+    "./*": "./*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@types/xrm": "^9.0.97",
+    "chart.js": "^4.5.1",
+    "react": "^19.3.0",
+    "react-big-calendar": "^1.20.0",
+    "react-dom": "^19.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/xrm": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@10.18.0",
   "engines": {
     "node": ">=24 <25"
@@ -11,21 +54,13 @@
   "scripts": {
     "format": "prettier --cache --cache-location node_modules/.cache/prettier/.prettiercache --write .",
     "format:check": "prettier --cache --cache-location node_modules/.cache/prettier/.prettiercache --check .",
-    "lint": "eslint --cache --cache-location node_modules/.cache/eslint \"packages/power-kit/**/*.{ts,tsx}\" \"test/**/*.{ts,tsx}\"",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint \"{core,ui,schema-dsl}/**/*.{ts,tsx}\" \"test/**/*.{ts,tsx}\"",
     "type-check": "tsc --noEmit && tsc --noEmit -p test",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "format:py": "uv run black packages/flowkit",
-    "format:py:check": "uv run black --check packages/flowkit",
-    "lint:py": "uv run ruff check packages/flowkit",
-    "type-check:py": "uv run pyright -p pyproject.toml",
-    "test:py": "uv run python -m unittest discover -s packages/flowkit/tests -t packages/flowkit -p test_*.py",
-    "check": "concurrently --kill-others-on-fail --prefix-colors cyan,yellow --names web,python \"pnpm check:web\" \"pnpm check:py\"",
-    "check:web": "pnpm format:check && pnpm lint && pnpm type-check && pnpm test:coverage",
-    "check:py": "pnpm format:py:check && pnpm lint:py && pnpm type-check:py && pnpm test:py",
-    "build": "pnpm --filter @tc-program-integration/power-kit pack --pack-destination dist && uv build --package power-flowkit --clear -o packages/flowkit/dist",
-    "version": "node tools/sync-version.mjs && uv lock && git add packages uv.lock pyproject.toml"
+    "check": "pnpm format:check && pnpm lint && pnpm type-check && pnpm test:coverage",
+    "build": "pnpm pack --pack-destination dist"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -39,7 +74,6 @@
     "@types/xrm": "^9.0.97",
     "@vitest/coverage-v8": "^5.0.3",
     "chart.js": "^4.5.1",
-    "concurrently": "^10.0.6",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^65.2.4",

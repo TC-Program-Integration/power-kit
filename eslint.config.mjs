@@ -23,7 +23,6 @@ export default defineConfig(
   {
     ignores: [
       "**/dist/**",
-      "packages/flowkit/**",
       "tools/**",
       ".venv/**",
       "test/.coverage/**",
@@ -52,7 +51,7 @@ export default defineConfig(
   },
   {
     // React components and hooks.
-    files: ["packages/power-kit/**/*.tsx", "packages/power-kit/**/use*.ts", "test/**/*.tsx"],
+    files: ["{core,ui,schema-dsl}/**/*.tsx", "{core,ui,schema-dsl}/**/use*.ts", "test/**/*.tsx"],
     extends: [reactHooks.configs.flat.recommended],
   },
   {
@@ -62,7 +61,7 @@ export default defineConfig(
   },
   {
     // The package: documented functions, classes and methods.
-    files: ["packages/power-kit/**/*.{ts,tsx}"],
+    files: ["{core,ui,schema-dsl}/**/*.{ts,tsx}"],
     plugins: { jsdoc },
     languageOptions: { globals: globals.browser },
     rules: {

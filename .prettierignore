@@ -2,9 +2,6 @@ node_modules/
 dist/
 pnpm-lock.yaml
 test/.coverage/
-# Not web code: Python (Black) and Markdown
-packages/flowkit/
+# Not web code: Markdown
 **/*.md
 .github/
-.venv/
-uv.lock

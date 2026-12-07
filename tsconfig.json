@@ -1,4 +1,4 @@
-// The package source (packages/power-kit): browser and Xrm types only. Tests and configs: test/tsconfig.json.
+// The package source (core/, ui/, schema-dsl/): browser and Xrm types only. Tests and configs: test/tsconfig.json.
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -12,12 +12,12 @@
     "tsBuildInfoFile": "node_modules/.cache/tsc/root.tsbuildinfo",
     "jsx": "react-jsx",
     "paths": {
-      "@core": ["./packages/power-kit/core/index.ts"],
-      "@core/*": ["./packages/power-kit/core/*"],
-      "@ui": ["./packages/power-kit/ui/index.ts"],
-      "@ui/*": ["./packages/power-kit/ui/*"],
-      "@schema-dsl": ["./packages/power-kit/schema-dsl/index.ts"],
-      "@schema-dsl/*": ["./packages/power-kit/schema-dsl/*"]
+      "@core": ["./core/index.ts"],
+      "@core/*": ["./core/*"],
+      "@ui": ["./ui/index.ts"],
+      "@ui/*": ["./ui/*"],
+      "@schema-dsl": ["./schema-dsl/index.ts"],
+      "@schema-dsl/*": ["./schema-dsl/*"]
     },
     "resolveJsonModule": true,
     "allowJs": false,
@@ -29,6 +29,6 @@
     "noImplicitReturns": true,
     "noImplicitOverride": true
   },
-  "include": ["packages/power-kit/**/*.ts", "packages/power-kit/**/*.tsx", "types/**/*.d.ts"],
+  "include": ["core/**/*.ts", "ui/**/*.ts", "ui/**/*.tsx", "schema-dsl/**/*.ts", "types/**/*.d.ts"],
   "exclude": ["node_modules", "**/node_modules", "dist"]
 }

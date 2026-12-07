@@ -1,8 +1,8 @@
 import { defineConfig } from "vitest/config";
 import path from "node:path";
 
-/** The web package's source. */
-const kit = "packages/power-kit";
+/** The package's source: core/, ui/ and schema-dsl/ at the root. */
+const kit = ".";
 
 // The zone of the date tests (the scheduler's), set before the workers start: a worker cannot change it on Linux.
 process.env.TZ = "America/Toronto";
@@ -31,7 +31,7 @@ export default defineConfig({
     silent: "passed-only",
     coverage: {
       provider: "v8",
-      include: [`${kit}/{core,ui,schema-dsl}/**/*.{ts,tsx}`],
+      include: ["{core,ui,schema-dsl}/**/*.{ts,tsx}"],
       reporter: ["text-summary", "html"],
       reportsDirectory: "test/.coverage",
       // The floor the tests must keep; a pull request that lowers coverage below it fails CI.
@@ -41,7 +41,7 @@ export default defineConfig({
         functions: 90,
         branches: 85,
         // The schema builders on their own, so a well-covered UI kit can't hide a poorly tested DSL
-        [`${kit}/schema-dsl/**`]: { statements: 90, lines: 90, functions: 90, branches: 85 },
+        "schema-dsl/**": { statements: 90, lines: 90, functions: 90, branches: 85 },
       },
     },
   },

@@ -10,7 +10,7 @@ vi.setConfig({ testTimeout: 30_000 });
  * or from strings (https://tc-program-integration.github.io/docs/guide/8-reference/project/conventions/).
  */
 /** The package's source. */
-const kitDir = path.resolve("packages/power-kit");
+const kitDir = path.resolve(".");
 
 function sourceFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -30,7 +30,7 @@ const rules: { name: string; pattern: RegExp }[] = [
 ];
 
 describe("source conventions", () => {
-  const kitFiles = sourceFiles(kitDir);
+  const kitFiles = ["core", "ui", "schema-dsl"].flatMap((dir) => sourceFiles(path.join(kitDir, dir)));
 
   for (const rule of rules) {
     it(`no ${rule.name} in the package`, () => {

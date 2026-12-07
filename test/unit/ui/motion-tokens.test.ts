@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { exitMs, slideMs } from "@ui/motion/motion";
 
-const css = (name: string) => fs.readFileSync(`packages/power-kit/ui/motion/${name}`, "utf8");
+const css = (name: string) => fs.readFileSync(`ui/motion/${name}`, "utf8");
 /** Milliseconds of a token (`--pp-base: 0.2s`) in `text`, from the first block that sets it. */
 const token = (text: string, name: string) => {
   const match = new RegExp(`${name}:\\s*([\\d.]+)s`).exec(text);
