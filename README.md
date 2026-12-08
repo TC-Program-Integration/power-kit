@@ -14,7 +14,7 @@ esbuild (each component's stylesheet goes into the page's `page.css`) and type-c
 
 Projects made from the starter get it with the rest of the kit (`pnpm kit:update`). The flows' library, flowkit, is
 its own package: [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit).
-Guide: https://tc-program-integration.github.io/docs/guide/
+Documentation: https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ (Guide: https://tc-program-integration.github.io/docs/guide/)
 
 ## Work on it
 
