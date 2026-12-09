@@ -4,7 +4,7 @@
  * Yes/No column (options from the column's metadata) and a lookup (the active records of a table).
  */
 
-import { Metadata } from "@core";
+import { Metadata } from "../../core";
 import type { CheckboxesSpec, DateSpec, NumberSpec, SelectSpec, SpecBase, TextSpec } from "./types";
 
 /** A single-line text field, or a multi-line one with `rows`. */

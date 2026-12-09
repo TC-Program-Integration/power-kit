@@ -1,7 +1,7 @@
 {
   "name": "@tc-program-integration/power-kit",
   "version": "2.5.0",
-  "description": "TypeScript Core API, bilingual React UI kit, and Dataverse Schema DSL for Power Platform model-driven web resources, shipped as source for esbuild.",
+  "description": "TypeScript Core API, bilingual React UI kit, and Dataverse Schema DSL for Power Platform model-driven web resources.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -41,6 +41,18 @@
   },
   "peerDependenciesMeta": {
     "@types/xrm": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-big-calendar": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },

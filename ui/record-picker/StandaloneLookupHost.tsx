@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { standaloneLookupEvent, type StandaloneLookup } from "@core";
+import { standaloneLookupEvent, type StandaloneLookup } from "../../core";
 import { RecordPicker } from "./RecordPicker";
 
 /** Connects the standalone client's lookup requests to the React record picker. */

@@ -5,7 +5,7 @@
  */
 
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { currentUserLanguage } from "@core";
+import { currentUserLanguage } from "../../core";
 import { type Language, type UiStrings, uiStrings } from "./strings";
 
 /** The storage key that remembers the user's language choice. */

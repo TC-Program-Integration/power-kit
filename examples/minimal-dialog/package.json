@@ -1,0 +1,21 @@
+{
+  "name": "power-kit-minimal-dialog-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tc-program-integration/power-kit": "^2.5.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/xrm": "^9.0.97",
+    "esbuild": "^0.25.0",
+    "typescript": "~6.0.3"
+  }
+}
