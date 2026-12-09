@@ -1,6 +1,6 @@
 {
   "name": "@tc-program-integration/power-kit",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "TypeScript Core API, bilingual React UI kit, and Dataverse Schema DSL for Power Platform model-driven web resources.",
   "type": "module",
   "license": "MIT",
