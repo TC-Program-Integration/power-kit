@@ -1,14 +1,14 @@
 {
   "name": "@tc-program-integration/power-kit",
   "version": "2.5.0",
-  "description": "The shared web kit of the Power Platform starter: the core (Xrm, Web API, metadata, dialogs, saving), the bilingual React UI kit and the schema builders, as TypeScript source for esbuild.",
+  "description": "TypeScript Core API, bilingual React UI kit, and Dataverse Schema DSL for Power Platform model-driven web resources, shipped as source for esbuild.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/TC-Program-Integration/power-kit.git"
   },
-  "homepage": "https://tc-program-integration.github.io/docs/guide/",
+  "homepage": "https://tc-program-integration.github.io/docs/tools/libraries/power-kit/",
   "keywords": [
     "power-platform",
     "dataverse",

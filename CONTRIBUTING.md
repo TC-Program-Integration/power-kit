@@ -21,4 +21,5 @@ Never copy the code into a project or patch the installed package: the projects'
 - Markup is JSX and styles are in `.css` files (no `style={}`, no HTML strings).
 - Nothing environment-specific: this repository is public. No environment addresses, ids, names, emails or keys.
 
-The full rules: https://tc-program-integration.github.io/docs/guide/8-reference/project/conventions/
+- Testing & contributing guide: https://tc-program-integration.github.io/docs/tools/libraries/power-kit/testing-and-contributing/
+- Shared coding rules: https://tc-program-integration.github.io/docs/guide/8-reference/project/conventions/
