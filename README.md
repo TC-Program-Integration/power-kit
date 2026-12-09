@@ -1,59 +1,85 @@
 # @tc-program-integration/power-kit
 
-The shared web kit of the Power Platform starter, for model-driven app web resources:
+[![npm version](https://img.shields.io/npm/v/@tc-program-integration/power-kit.svg)](https://www.npmjs.com/package/@tc-program-integration/power-kit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/TC-Program-Integration/power-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/TC-Program-Integration/power-kit/actions/workflows/ci.yml)
 
-| Folder        | What it is                                                                                   | Imported as   |
-| ------------- | -------------------------------------------------------------------------------------------- | ------------- |
-| `core/`       | Xrm, the Web API, metadata, dialogs, saving with rollback (no React)                         | `@core`       |
-| `ui/`         | The bilingual (English / French) React form kit: fields, layout, save bar, tables, scheduler | `@ui`         |
-| `schema-dsl/` | The builders that describe Dataverse tables as code                                          | `@schema-dsl` |
+TypeScript **Core API**, bilingual (English / French) **React 19 UI kit**, and declarative **Dataverse Schema DSL** for Power Platform model-driven web resources.
 
-It ships TypeScript source and CSS, not compiled JavaScript: a project made from the starter bundles it with
-esbuild (each component's stylesheet goes into the page's `page.css`) and type-checks it with the kit's
-`tsconfig.json`, which maps the short names above to this package.
+| Export path | What it is | Runtime dependencies |
+|---|---|---|
+| `@tc-program-integration/power-kit/core` | `Xrm` context helpers, Dataverse Web API, metadata cache, batch writes with rollback, record dialogs (no React) | Browser / Dataverse (`Xrm`) |
+| `@tc-program-integration/power-kit/ui` | Accessible, Fluent-aligned bilingual React form fields, `SaveBar`, `DataTable`, `Chart`, dialogs, `SchedulerCalendar`, `TeamGrid` | React 19 + optional `chart.js` / `react-big-calendar` |
+| `@tc-program-integration/power-kit/schema-dsl` | Declarative TypeScript builders for Dataverse tables, columns, choices, relationships, and `dist/schema.json` serialization | None (zero Xrm, zero React, zero Node runtime deps) |
 
-Projects made from the starter get it with the rest of the kit (`pnpm kit:update`). The flows' library, flowkit, is
-its own package: [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit).
+`@tc-program-integration/power-kit` ships uncompiled TypeScript and per-component CSS stylesheets (`"sideEffects": ["**/*.css"]`), so `esbuild` or `Vite` bundles **only** the components and styles your web resource imports.
+
+## Two ways to adopt
+
+- **Standalone in any project (npm)**: Install `@tc-program-integration/power-kit` into an existing TypeScript / React / Vite / esbuild repository and import directly from the package exports (zero bundler aliases or starter repo required). See the runnable examples under [`examples/`](examples/).
+- **Turnkey project template**: Start a complete Power Platform workspace (React dialogs, local mock Dataverse preview, Playwright & Vitest test harness, Schema-as-Code, and Python cloud flows) from [`TC-Program-Integration/Power-Platform-Starter`](https://github.com/TC-Program-Integration/Power-Platform-Starter). Projects created from the starter use short aliases (`@core`, `@ui`, `@schema-dsl`) mapped in `tsconfig.json`.
+
+## Quick install
+
+Requires **Node.js `>=24 <25`**. Install only the peer dependencies your pages use (`react`/`react-dom` for UI pages, `chart.js` for `<Chart />`, `react-big-calendar` for `<SchedulerCalendar />`, `@types/xrm` for `Xrm` types):
+
+```bash
+# Full UI + Dataverse types
+pnpm add @tc-program-integration/power-kit react react-dom
+pnpm add -D typescript esbuild @types/react @types/react-dom @types/xrm
+
+# Core Web API only (zero React) or Schema DSL only
+pnpm add @tc-program-integration/power-kit
+pnpm add -D typescript esbuild @types/xrm
+```
+
+```ts
+import { createThen, openRecordDialog } from "@tc-program-integration/power-kit/core";
+import { Field, FormContext, Page, SaveBar, mountPage, text, useSaveBar } from "@tc-program-integration/power-kit/ui";
+import { defineProject, defineSchema, serialize, table, text as schemaText } from "@tc-program-integration/power-kit/schema-dsl";
+```
 
 ## Documentation
 
-Official documentation: **https://tc-program-integration.github.io/docs/tools/libraries/power-kit/**
+Official documentation (English & Français): **https://tc-program-integration.github.io/docs/tools/libraries/power-kit/**
 
-- [Overview](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/)
+- [Overview & comparison](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/)
 - [Install & bundler setup](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/getting-started/)
-- [Core API (`@core`)](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/core-api/)
+- [Interactive UI showcase & gallery](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/showcase/)
+- [Recipes & patterns](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/recipes/)
+- [Core API](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/core-api/)
 - [UI: forms, layout & feedback](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-forms-and-layout/)
 - [UI: data, charts, dialogs & icons](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-data-and-dialogs/)
 - [UI: scheduler & team grid](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-scheduler/)
 - [Bilingual i18n, theming & accessibility](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/theming-and-accessibility/)
-- [Schema DSL (`@schema-dsl`)](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/schema-dsl/)
+- [Schema DSL](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/schema-dsl/)
+- [FAQ & troubleshooting](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/faq-and-troubleshooting/)
 - [Testing & contributing](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/testing-and-contributing/)
 - [En français : Documentation officielle](https://tc-program-integration.github.io/docs/fr/tools/libraries/power-kit/)
 
-## Work on it
+Companion Python library for Power Automate cloud flows as code: [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit).
 
-Needs Node 24 and pnpm.
+## Developing `power-kit`
 
-```powershell
+Needs Node 24 and pnpm:
+
+```bash
 pnpm install
-pnpm check        # format, lint, types, tests with coverage
+pnpm check        # Prettier, ESLint (JSDoc + jsx-a11y + react-hooks), TypeScript, Vitest coverage
 ```
 
-The tests are in `test/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Tests live in `test/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Release
+## Maintainer release checklist
 
-```powershell
-pnpm version patch     # or minor: sets the version in package.json, commits and tags
-git push --follow-tags # the Publish workflow checks, then publishes to npm
+```bash
+pnpm version patch     # or minor: bumps package.json, commits, and tags
+git push --follow-tags # CI checks, then publishes to npm via OIDC trusted publishing
 ```
-
-Publishing uses trusted publishing (no stored token). A published version cannot be changed: a fix is a new version.
 
 ## History
 
-This repository starts at version 2.4.0; until 2.5.0 it also held flowkit, now in its own repository. Earlier
-history is in the starter's private repository.
+This package was extracted from [`TC-Program-Integration/Power-Platform-Starter`](https://github.com/TC-Program-Integration/Power-Platform-Starter) at `v2.4.0`; `flowkit` moved into [`TC-Program-Integration/power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) at `v2.5.0`.
 
 ## License
 

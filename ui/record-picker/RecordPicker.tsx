@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { ENGLISH_LANGUAGE_ID, errorMessage, FRENCH_LANGUAGE_ID, odataString, type StandaloneLookup } from "@core";
+import { ENGLISH_LANGUAGE_ID, errorMessage, FRENCH_LANGUAGE_ID, odataString, type StandaloneLookup } from "../../core";
 import { useLanguage, useUiStrings } from "../i18n/language";
 import "../tokens.css";
 import "./record-picker.css";

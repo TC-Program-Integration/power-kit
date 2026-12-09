@@ -4,7 +4,7 @@
  * non-production environments (dev, test, the local preview).
  */
 
-import { isNonProduction } from "@core";
+import { isNonProduction } from "../../core";
 import { useLanguage, useUiStrings } from "../i18n/language";
 import { localize, type Localized } from "../i18n/strings";
 import "../tokens.css";

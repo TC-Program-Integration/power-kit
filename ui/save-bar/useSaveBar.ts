@@ -6,7 +6,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { errorMessage } from "@core";
+import { errorMessage } from "../../core";
 import { type Localized, uiStrings } from "../i18n/strings";
 
 /** What a successful save returns: the message to show and how to open the saved record. */

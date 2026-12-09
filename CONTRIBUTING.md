@@ -1,25 +1,32 @@
-# Contributing
+# Contributing to `@tc-program-integration/power-kit`
 
-A change to the kit always takes the same road, even when only one project needs it today:
+Contributions from external developers and teams are welcome.
 
-1. **Here**: change the code in `core/`, `ui/` or `schema-dsl/`, with a test in `test/unit/...`. `pnpm check` must
-   pass. Open a pull request; CI runs the same checks. (A change to flowkit goes to
-   [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit).)
-2. **Release**: once merged, `pnpm version patch` (a fix) or `minor` (an addition), then `git push --follow-tags`.
-   GitHub publishes to npm.
-3. **The starter**: raise the version it uses in `package.json`. A new UI component also gets a panel in the
-   starter's showcase and a row in the guide's reference.
-4. **A project**: `pnpm kit:update`, then `pnpm install`; then use the change.
+## Development workflow
 
-Never copy the code into a project or patch the installed package: the projects' boundary tests fail on both.
+1. Fork or branch from `main` (for example `feat/my-feature` or `fix/issue-name`).
+2. Install dependencies with Node 24 and pnpm:
+   ```bash
+   pnpm install
+   ```
+3. Make your changes in `core/`, `ui/`, or `schema-dsl/` alongside unit/component tests in `test/unit/`.
+4. Run the full verification suite before opening a pull request:
+   ```bash
+   pnpm check
+   ```
+   (`pnpm check` runs Prettier, ESLint, `tsc --noEmit` on source and test projects, and Vitest with coverage thresholds.)
+5. Open a pull request into `main`. CI runs the same `pnpm check` pipeline and tests `pnpm pack`.
 
-## Rules
+## Code & module conventions
 
-- Every function, class, method, interface and type has a doc comment (Python: a docstring).
-- No file is longer than 175 lines: split it into modules.
-- The core is free of React and of the UI kit; the schema builders are free of Xrm, React and Node.
-- Markup is JSX and styles are in `.css` files (no `style={}`, no HTML strings).
-- Nothing environment-specific: this repository is public. No environment addresses, ids, names, emails or keys.
+- **Strict layer boundaries**:
+  - `core/` must stay free of React and `ui/`.
+  - `ui/` imports core helpers via relative paths (`../../core`), never requiring consumers to set custom path aliases.
+  - `schema-dsl/` must stay free of `Xrm`, React, `ui/`, and Node runtime imports (`fs`, `path`, etc.).
+- **Documentation comments**: Every function, class, method, interface, and type alias requires a JSDoc description comment (`eslint-plugin-jsdoc` enforces this without JSDoc type annotations).
+- **File size**: Source and test files are kept at **175 lines or fewer** (`test/unit/file-length.test.ts` checks this in CI) — split cohesive helpers into focused modules.
+- **No inline HTML strings or inline style props**: Markup uses JSX and styles live in sibling `.css` files (`test/unit/conventions.test.ts`).
+- **Accessibility & bilingual UI**: Interactive components must satisfy `eslint-plugin-jsx-a11y`, preserve `--pp-*` theme/contrast tokens, and keep English/French UI strings in sync.
+- **No tenant-specific data**: Never commit tenant URLs, publisher names, GUIDs, tokens, or emails.
 
-- Testing & contributing guide: https://tc-program-integration.github.io/docs/tools/libraries/power-kit/testing-and-contributing/
-- Shared coding rules: https://tc-program-integration.github.io/docs/guide/8-reference/project/conventions/
+See the full [Testing & contributing guide](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/testing-and-contributing/) for `window.Xrm` and `chart.js` test helpers.

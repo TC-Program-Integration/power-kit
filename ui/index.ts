@@ -4,7 +4,7 @@
  * spinner), lists, tables, charts, dialogs, tabs, and the English and French languages (the
  * UI's own text and the language switch). Each component is
  * a function component with its own stylesheet (the build bundles the CSS of the components a
- * page uses into the page's page.css). Import from "@ui". See
+ * page uses into the page's page.css). Import from "@tc-program-integration/power-kit/ui" (or "@ui"). See
  * https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-forms-and-layout/.
  */
 

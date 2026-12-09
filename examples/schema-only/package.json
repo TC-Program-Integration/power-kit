@@ -1,0 +1,16 @@
+{
+  "name": "power-kit-schema-only-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --experimental-strip-types schema.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tc-program-integration/power-kit": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3"
+  }
+}
