@@ -2,7 +2,7 @@
  * @file Schema as Code: tables, columns, choices, relationships and keys written in TypeScript.
  * @description A project's schema/ folder uses these builders; `pnpm build` checks the result and
  * writes dist/schema.json, which the Schema as Code XrmToolBox plugin pushes to a development
- * environment. See https://tc-program-integration.github.io/docs/guide/8-reference/schema/schema-dsl/.
+ * environment. See https://tc-program-integration.github.io/docs/tools/libraries/power-kit/schema-dsl/.
  */
 export * from "./model/choices";
 export * from "./columns";

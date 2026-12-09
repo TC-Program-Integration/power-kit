@@ -14,7 +14,21 @@ esbuild (each component's stylesheet goes into the page's `page.css`) and type-c
 
 Projects made from the starter get it with the rest of the kit (`pnpm kit:update`). The flows' library, flowkit, is
 its own package: [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit).
-Documentation: https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ (Guide: https://tc-program-integration.github.io/docs/guide/)
+
+## Documentation
+
+Official documentation: **https://tc-program-integration.github.io/docs/tools/libraries/power-kit/**
+
+- [Overview](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/)
+- [Install & bundler setup](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/getting-started/)
+- [Core API (`@core`)](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/core-api/)
+- [UI: forms, layout & feedback](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-forms-and-layout/)
+- [UI: data, charts, dialogs & icons](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-data-and-dialogs/)
+- [UI: scheduler & team grid](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/ui-scheduler/)
+- [Bilingual i18n, theming & accessibility](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/theming-and-accessibility/)
+- [Schema DSL (`@schema-dsl`)](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/schema-dsl/)
+- [Testing & contributing](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/testing-and-contributing/)
+- [En français : Documentation officielle](https://tc-program-integration.github.io/docs/fr/tools/libraries/power-kit/)
 
 ## Work on it
 
