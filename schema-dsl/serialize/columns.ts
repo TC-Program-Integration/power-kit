@@ -25,6 +25,7 @@ export function columnBaseJson(column: ColumnBase, label: LabelWriter): Json {
     description: label(column.description),
     required: column.required,
     audit: column.audit,
+    ...(column.isSecured ? { isSecured: true } : {}),
     searchable: column.searchable,
     previously: column.previously,
   };

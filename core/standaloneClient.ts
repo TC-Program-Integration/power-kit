@@ -2,11 +2,13 @@
  * @file standaloneClient.ts
  * @description Dataverse access for navigation web resources without a parent Xrm object.
  * Uses ClientGlobalContext.js.aspx and the signed-in user's same-origin Web API session.
- * Implements only the client operations the standalone pages use.
  */
 
+import { fetchWithRetry } from "./fetchRetry";
 import { executeChangeSet } from "./standaloneBatch";
+import { executeStandalone, resolveManyToManyNav, type StandaloneOperation } from "./standaloneExecute";
 import { openStandaloneLookup, type StandaloneLookup } from "./standaloneLookup";
+import { standaloneNavigation } from "./standaloneNavigation";
 import { WebApiError } from "./webApi";
 
 /** A Dataverse row as returned by the Web API. */
@@ -15,14 +17,14 @@ type Row = Record<string, unknown>;
 /** Metadata needed for resolving logical table names to Web API paths and labelling pickers. */
 type TableInfo = StandaloneLookup["info"];
 
-/** Creates the limited client used by standalone pages; form and command clients stay native. */
+/** Creates the standalone client used by pages without a parent Xrm; form and command clients stay native. */
 export function standaloneClient(context: Xrm.GlobalContext): typeof Xrm {
   const base = `${context.getClientUrl()}/api/data/v9.2/`;
   const metadata = new Map<string, Promise<TableInfo>>();
 
-  /** Sends an authenticated request and exposes Dataverse errors to the form. */
+  /** Sends an authenticated request (with 429/503 retry) and exposes Dataverse errors to the form. */
   async function request(path: string, init: RequestInit = {}, maxPageSize = 5000): Promise<Row> {
-    const response = await fetch(`${base}${path}`, {
+    const response = await fetchWithRetry(`${base}${path}`, {
       ...init,
       credentials: "same-origin",
       headers: {
@@ -71,7 +73,6 @@ export function standaloneClient(context: Xrm.GlobalContext): typeof Xrm {
 
   /** Normalizes Web API collection responses to the form's existing client interface. */
   async function retrieveMultipleRecords(table: string, query = "", maxPageSize = 5000) {
-    // Callers URL-encode FetchXML themselves, as Xrm.WebApi requires, so the query is sent unchanged.
     const body = await request(`${(await entity(table)).EntitySetName}${query}`, {}, maxPageSize);
     return {
       entities: body.value ?? [],
@@ -81,34 +82,7 @@ export function standaloneClient(context: Xrm.GlobalContext): typeof Xrm {
     };
   }
 
-  /** Executes the association operation used after creating a request. */
-  async function execute(operation: {
-    target: { entityType: string; id: string };
-    relatedEntities: { entityType: string; id: string }[];
-    relationship: string;
-    getMetadata: () => { operationName: string };
-  }) {
-    if (operation.getMetadata().operationName !== "Associate") throw new Error("Unsupported standalone operation.");
-    const relationship = await request(
-      `RelationshipDefinitions(SchemaName='${operation.relationship}')/Microsoft.Dynamics.CRM.ManyToManyRelationshipMetadata?$select=Entity1LogicalName,Entity2LogicalName,Entity1NavigationPropertyName,Entity2NavigationPropertyName`,
-    );
-    const navigation =
-      relationship.Entity1LogicalName === operation.target.entityType
-        ? relationship.Entity1NavigationPropertyName
-        : relationship.Entity2LogicalName === operation.target.entityType
-          ? relationship.Entity2NavigationPropertyName
-          : undefined;
-    if (typeof navigation !== "string")
-      throw new Error(`The relationship ${operation.relationship} could not be resolved.`);
-    const target = await recordPath(operation.target.entityType, operation.target.id);
-    for (const related of operation.relatedEntities) {
-      await request(`${target}/${navigation}/$ref`, {
-        method: "POST",
-        body: JSON.stringify({ "@odata.id": `${base}${await recordPath(related.entityType, related.id)}` }),
-      });
-    }
-    return { ok: true };
-  }
+  const execContext = { base, request, recordPath };
 
   /** Opens the React lookup host when there is no native model-driven lookup. */
   async function lookupObjects(options: { entityTypes: string[] }): Promise<Xrm.LookupValue[]> {
@@ -117,6 +91,7 @@ export function standaloneClient(context: Xrm.GlobalContext): typeof Xrm {
   }
 
   return {
+    Navigation: standaloneNavigation(context),
     Utility: { getGlobalContext: () => context, getEntityMetadata: entity, lookupObjects },
     WebApi: {
       retrieveMultipleRecords,
@@ -146,10 +121,15 @@ export function standaloneClient(context: Xrm.GlobalContext): typeof Xrm {
         return { id, entityType: table };
       },
       online: {
-        execute,
+        execute: (operation: StandaloneOperation) => executeStandalone(execContext, operation),
         executeMultiple: (requests: unknown[]) =>
           executeChangeSet(
-            { base, entitySet: async (table) => (await entity(table)).EntitySetName, recordPath },
+            {
+              base,
+              entitySet: async (table) => (await entity(table)).EntitySetName,
+              recordPath,
+              manyToManyNav: (rel, targetTable) => resolveManyToManyNav(execContext, rel, targetTable),
+            },
             requests,
           ),
       },

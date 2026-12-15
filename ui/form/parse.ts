@@ -32,3 +32,28 @@ export function parseId(raw: string): string | null {
 export function parseDate(raw: string): string | null {
   return raw === "" ? null : raw;
 }
+
+/** A datetime-local or time input's value, or null when empty. */
+export function parseDateTime(raw: string): string | null {
+  return raw.trim() === "" ? null : raw.trim();
+}
+
+/** A switch field's value ("true" → true, anything else → false). */
+export function parseSwitch(raw: string): boolean {
+  return raw === "true";
+}
+
+/** Parses a Dataverse MultiSelectPicklist comma-separated string (e.g. "1, 9") into string option values. */
+export function parseMultiChoice(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+/** Formats selected multi-choice option values into Dataverse's comma-separated Web API string, or null when empty. */
+export function formatMultiChoice(values: readonly string[]): string | null {
+  const clean = values.map((v) => v.trim()).filter(Boolean);
+  return clean.length > 0 ? clean.join(",") : null;
+}

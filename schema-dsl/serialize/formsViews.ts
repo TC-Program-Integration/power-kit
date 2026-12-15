@@ -25,11 +25,13 @@ export function formsViewsJson(schema: Schema, label: LabelWriter): { forms: Jso
   const views = schema.views.map((v) => ({
     schemaName: v.schemaName,
     table: v.table.logicalName,
+    ...(v.queryType !== "public" ? { queryType: v.queryType } : {}),
     display: label(v.display),
     description: label(v.description),
     isDefault: v.isDefault,
     columns: v.columns.map((c) => ({ column: c.column, width: c.width })),
     sortBy: v.sortBy,
+    ...(v.filter.length > 0 ? { filter: v.filter } : {}),
   }));
   return { forms: forms.sort(bySchemaName), views: views.sort(bySchemaName) };
 }

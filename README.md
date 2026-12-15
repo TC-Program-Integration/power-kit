@@ -9,8 +9,9 @@ TypeScript **Core API**, bilingual (English / French) **React 19 UI kit**, and d
 | Export path | What it is | Runtime dependencies |
 |---|---|---|
 | `@tc-program-integration/power-kit/core` | `Xrm` context helpers, Dataverse Web API, metadata cache, batch writes with rollback, record dialogs (no React) | Browser / Dataverse (`Xrm`) |
-| `@tc-program-integration/power-kit/ui` | Accessible, Fluent-aligned bilingual React form fields, `SaveBar`, `DataTable`, `Chart`, dialogs, `SchedulerCalendar`, `TeamGrid` | React 19 + optional `chart.js` / `react-big-calendar` |
-| `@tc-program-integration/power-kit/schema-dsl` | Declarative TypeScript builders for Dataverse tables, columns, choices, relationships, forms and views, and `dist/schema.json` serialization | None (zero Xrm, zero React, zero Node runtime deps) |
+| `@tc-program-integration/power-kit/ui` | Accessible, Fluent-aligned bilingual React form fields, `useFormState`, `SaveBar`, `DataTable`, `ToastRegion`, `Chart`, dialogs, `SchedulerCalendar`, `TeamGrid` (dedicated `./ui/chart` and `./ui/scheduler` subpaths also available) | React 19 + optional `chart.js` / `react-big-calendar` |
+| `@tc-program-integration/power-kit/schema-dsl` | Declarative TypeScript builders for Dataverse tables, columns, choices, relationships, forms and views, `dist/schema.json` serialization, `generateTypes()`, and `diffSchemas()` | None (zero Xrm, zero React, zero Node runtime deps) |
+| `@tc-program-integration/power-kit/preview` | Local mock Dataverse preview scripts (`previewScripts`) for standalone testing and local previews | None |
 
 `@tc-program-integration/power-kit` ships uncompiled TypeScript and per-component CSS stylesheets (`"sideEffects": ["**/*.css"]`), so `esbuild` or `Vite` bundles **only** the components and styles your web resource imports.
 

@@ -13,7 +13,7 @@ import { controlA11y, FieldShell } from "./FieldShell";
 export interface InputFieldProps {
   spec: SpecBase;
   /** The input's type; the value is always the text the browser holds. */
-  type: "number" | "date";
+  type: "number" | "date" | "datetime-local" | "time";
   value: string;
   error?: Localized;
   readOnly?: boolean;

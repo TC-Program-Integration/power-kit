@@ -7,8 +7,13 @@
 import type { ReactNode } from "react";
 import { CheckboxListField } from "../field/CheckboxListField";
 import { DateField } from "../field/DateField";
+import { DateTimeField } from "../field/DateTimeField";
+import { FileUploadField } from "../field/FileUploadField";
+import { LookupField } from "../field/LookupField";
+import { MultiSelectField } from "../field/MultiSelectField";
 import { NumberField } from "../field/NumberField";
 import { SelectField } from "../field/SelectField";
+import { SwitchField } from "../field/SwitchField";
 import { TextField } from "../field/TextField";
 import { useForm } from "./FormContext";
 
@@ -47,6 +52,11 @@ export function Field({ name, belowLabel }: FieldProps) {
       return <NumberField spec={spec} value={String(value)} error={error} readOnly={readOnly} onChange={change} />;
     case "date":
       return <DateField spec={spec} value={String(value)} error={error} readOnly={readOnly} onChange={change} />;
+    case "datetime":
+    case "time":
+      return <DateTimeField spec={spec} value={String(value)} error={error} readOnly={readOnly} onChange={change} />;
+    case "switch":
+      return <SwitchField spec={spec} value={String(value)} error={error} readOnly={readOnly} onChange={change} />;
     case "select":
       return (
         <SelectField
@@ -68,5 +78,19 @@ export function Field({ name, belowLabel }: FieldProps) {
           onChange={change}
         />
       );
+    case "multiChoice":
+      return (
+        <MultiSelectField
+          spec={spec}
+          options={form.options[name]}
+          value={Array.isArray(value) ? value : []}
+          error={error}
+          onChange={change}
+        />
+      );
+    case "file":
+      return <FileUploadField spec={spec} value={String(value)} error={error} readOnly={readOnly} onChange={change} />;
+    case "lookup":
+      return <LookupField spec={spec} value={String(value)} error={error} readOnly={readOnly} onChange={change} />;
   }
 }

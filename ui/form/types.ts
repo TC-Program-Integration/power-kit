@@ -57,6 +57,41 @@ export interface DateSpec extends SpecBase {
   kind: "date";
 }
 
+/** A date-and-time ("yyyy-mm-ddThh:mm") or time ("hh:mm") input. */
+export interface DateTimeSpec extends SpecBase {
+  kind: "datetime" | "time";
+}
+
+/** A boolean switch toggle; its value is "true" or "false". */
+export interface SwitchSpec extends SpecBase {
+  kind: "switch";
+}
+
+/** A Dataverse MultiSelectPicklist (Choices) field; value is an array of selected option values. */
+export interface MultiSelectSpec extends SpecBase {
+  kind: "multiChoice";
+  /** Loads the options, optionally in the given language. */
+  load: (language?: Language) => Promise<Option[]>;
+}
+
+/** A file upload field; value is the chosen filename (or "") while the File is delivered via onFile. */
+export interface FileSpec extends SpecBase {
+  kind: "file";
+  /** Comma-separated MIME types or extensions, e.g. ".pdf,.docx". */
+  accept?: string;
+  /** Maximum file size in bytes (defaults to 128 MB Dataverse single-request limit). */
+  maxBytes?: number;
+}
+
+/** A searchable lookup field backed by Xrm.Utility.lookupObjects / RecordPicker. */
+export interface LookupSpec extends SpecBase {
+  kind: "lookup";
+  /** Target Dataverse table logical name. */
+  table: string;
+  /** Allow picking multiple records. Default false. */
+  multiple?: boolean;
+}
+
 /** A select whose options come from Dataverse (a choice, a Yes/No column or a lookup table). */
 export interface SelectSpec extends SpecBase {
   kind: "select";
@@ -73,9 +108,21 @@ export interface CheckboxesSpec extends SpecBase {
 }
 
 /** Any field spec; `kind` tells them apart. */
-export type FieldSpec = TextSpec | NumberSpec | DateSpec | SelectSpec | CheckboxesSpec;
+export type FieldSpec =
+  | TextSpec
+  | NumberSpec
+  | DateSpec
+  | DateTimeSpec
+  | SwitchSpec
+  | SelectSpec
+  | CheckboxesSpec
+  | MultiSelectSpec
+  | FileSpec
+  | LookupSpec;
 
-/** The empty value of a field: [] for a checkbox list, "" for everything else. */
+/** The empty value of a field: [] for multi-value lists, "false" for a switch, "" for everything else. */
 export function emptyValue(spec: FieldSpec): FieldValue {
-  return spec.kind === "checkboxes" ? [] : "";
+  if (spec.kind === "checkboxes" || spec.kind === "multiChoice") return [];
+  if (spec.kind === "switch") return "false";
+  return "";
 }

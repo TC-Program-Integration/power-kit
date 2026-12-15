@@ -12,19 +12,20 @@ import type { FieldSpec, FieldValue } from "./types";
 export function isEmpty(spec: FieldSpec, value: FieldValue): boolean {
   if (Array.isArray(value)) return value.length === 0;
   if (spec.kind === "number") return parseNumber(value) === null;
+  if (spec.kind === "switch") return value !== "true";
   return value.trim() === "";
 }
 
 /**
  * The message for an empty required field: the spec's own, or "Enter <label>." / "Select <label>."
- * (or "Select at least one <label>." for a checkbox list), in the given language (English by default).
+ * (or "Select at least one <label>." for a checkbox/multi-choice list), in the given language (English by default).
  */
 export function requiredMessage(spec: FieldSpec, strings: UiStrings = uiStrings.en): string {
   const language: Language = strings === uiStrings.fr ? "fr" : "en";
   if (spec.requiredMessage) return localize(spec.requiredMessage, language);
   const label = localize(spec.label, language);
-  if (spec.kind === "checkboxes") return strings.selectAtLeastOne(label);
-  return spec.kind === "select" ? strings.select(label) : strings.enter(label);
+  if (spec.kind === "checkboxes" || spec.kind === "multiChoice") return strings.selectAtLeastOne(label);
+  return spec.kind === "select" || spec.kind === "lookup" ? strings.select(label) : strings.enter(label);
 }
 
 /** A required-field message that redraws in the current language when the user switches language. */
@@ -62,5 +63,6 @@ export function checkRequired<Name extends string>(
 
 /** Moves the keyboard focus to a field's control (the first checkbox of a list). */
 export function focusField(spec: FieldSpec): void {
-  document.getElementById(spec.kind === "checkboxes" ? `${spec.id}-0` : spec.id)?.focus();
+  const id = spec.kind === "checkboxes" || spec.kind === "multiChoice" ? `${spec.id}-0` : spec.id;
+  document.getElementById(id)?.focus();
 }

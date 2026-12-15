@@ -38,6 +38,51 @@ export async function associate(
 }
 
 /**
+ * Unlinks records from an N:N relationship via Disassociate requests.
+ *
+ * @param target - The record to unlink from.
+ * @param target.table - The table of that record.
+ * @param target.id - The id of that record.
+ * @param relationship - The relationship schema name.
+ * @param related - The related record ids to remove.
+ * @param related.ids - The ids of the related records to unlink.
+ */
+export async function disassociate(
+  target: { table: string; id: string },
+  relationship: string,
+  related: { ids: string[] },
+): Promise<void> {
+  for (const relatedEntityId of related.ids) {
+    const request = {
+      target: { entityType: target.table, id: target.id },
+      relatedEntityId,
+      relationship,
+      getMetadata: () => ({
+        boundParameter: null,
+        parameterTypes: {},
+        operationType: 2,
+        operationName: "Disassociate",
+      }),
+    };
+    const response: unknown = await getXrm().WebApi.online.execute(request);
+    if (typeof response === "object" && response !== null && "ok" in response && response.ok === false) {
+      const { status, statusText } = response as { status?: number; statusText?: string };
+      throw new Error(`Unlinking through ${relationship} failed (${status} ${statusText}).`);
+    }
+  }
+}
+
+/**
+ * Deletes a record by logical table name and GUID.
+ *
+ * @param table - The table's logical name.
+ * @param id - The record's id.
+ */
+export async function deleteRecord(table: string, id: string): Promise<void> {
+  await getXrm().WebApi.deleteRecord(table, id);
+}
+
+/**
  * Updates a record: only the columns in `payload` change. Fails when the record does not
  * exist (it never creates one). Use `executeBatch` to change several records all or nothing.
  *

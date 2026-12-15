@@ -35,6 +35,8 @@ export interface SaveBarController {
   save: () => Promise<void>;
   /** Enables Save once the page has loaded. */
   ready: () => void;
+  /** Re-enables Save after a previous save when the user edits the form again. */
+  markDirty: () => void;
   /** Shows that the page could not load; Save stays disabled. */
   loadFailed: (error: unknown) => void;
   /** Shows a message in the status line; a function of the language redraws when the language changes. */
@@ -102,6 +104,10 @@ export function useSaveBar(onSave: (bar: SaveProgress) => Promise<SaveResult | f
     save,
     ready: useCallback(() => {
       setPhase("ready");
+    }, []),
+    markDirty: useCallback(() => {
+      setPhase((current) => (current === "saved" ? "ready" : current));
+      setStatus((current) => (current.kind === "info" ? { text: "", kind: "info" } : current));
     }, []),
     loadFailed: useCallback((failure: unknown) => {
       console.error("useSaveBar: the page could not load:", failure);

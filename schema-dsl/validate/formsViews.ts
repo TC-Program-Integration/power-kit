@@ -85,6 +85,7 @@ export function checkFormsViews(schema: Schema, problems: Problems): void {
       if (ok) checkColumn(`${path}.columns`, v.table, c.column);
     }
     if (ok) for (const s of v.sortBy) checkColumn(`${path}.sortBy`, v.table, s.column);
+    if (ok) for (const f of v.filter) checkColumn(`${path}.filter`, v.table, f.column);
     if (v.isDefault && ok) {
       const first = defaults.get(v.table.logicalName);
       if (first) problems.error(path, `"${first}" is already the default view of "${v.table.logicalName}".`);

@@ -1,0 +1,20 @@
+.pp-file-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pp-file-name {
+  font-size: 0.9rem;
+  color: var(--pp-text-muted, var(--pp-text));
+}
+
+.pp-file-clear {
+  padding: 4px 10px;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius, 4px);
+  background: var(--pp-surface);
+  color: var(--pp-text);
+  cursor: pointer;
+}

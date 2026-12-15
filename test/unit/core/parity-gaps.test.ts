@@ -1,50 +1,66 @@
 /**
- * Known gaps between the native Xrm and the standalone client: operations the core calls that the standalone client
- * (core/standaloneClient.ts) does not implement, so a page opened without a parent Xrm fails on them
- * (core/navigation.ts: openAlertDialog, openErrorDialog, navigateTo, openForm).
- *
- * Each test states the behavior the native side has and expects it of the standalone side, using it.fails: it passes
- * while the gap exists and fails the day the operation is added, which is the cue to turn it into a normal it() in
- * parity-write.test.ts / parity-read.test.ts. Nothing is skipped.
+ * Native-vs-standalone parity tests for Xrm.Navigation: openAlertDialog, openErrorDialog,
+ * openForm, and navigateTo (formerly recorded as gaps before standaloneNavigation.ts was added).
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { standaloneDialogEvent, type StandaloneDialog } from "@core/standaloneNavigation";
 import { bothSides } from "../../helpers/parity";
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
-describe("PARITY GAP: Xrm.Navigation is missing from the standalone client", () => {
-  it("the native side implements all four (the baseline of these gaps)", async () => {
-    const { native } = bothSides();
-    await expect(
-      native.xrm.Navigation.openAlertDialog({ text: "Hi", confirmButtonLabel: "OK" }),
-    ).resolves.toBeDefined();
-    await expect(native.xrm.Navigation.openErrorDialog({ message: "Oops" })).resolves.toBeDefined();
-    await expect(native.xrm.Navigation.openForm({ entityName: "account" })).resolves.toBeDefined();
-    await expect(
-      native.xrm.Navigation.navigateTo({ pageType: "webresource", webresourceName: "x" }, { target: 1 }),
-    ).resolves.toBeDefined();
+describe("Xrm.Navigation parity between native and standalone clients", () => {
+  it("supports openAlertDialog, openErrorDialog, openForm, and navigateTo on both sides", async () => {
+    const openSpy = vi.spyOn(window, "open").mockReturnValue(null);
+    const onDialog = (event: Event) => {
+      event.preventDefault();
+      (event as CustomEvent<StandaloneDialog>).detail.resolve({ confirmed: true });
+    };
+    document.addEventListener(standaloneDialogEvent, onDialog);
+    try {
+      const { native, standalone } = bothSides();
+      for (const side of [native, standalone]) {
+        await expect(
+          side.xrm.Navigation.openAlertDialog({ text: "Hi", confirmButtonLabel: "OK" }),
+        ).resolves.toBeDefined();
+        await expect(
+          side.xrm.Navigation.openErrorDialog({ message: "Oops", details: "Detail" }),
+        ).resolves.toBeDefined();
+        await expect(
+          side.xrm.Navigation.openForm({ entityName: "account", entityId: "{11111111-1111-1111-1111-111111111111}" }),
+        ).resolves.toBeDefined();
+        await expect(
+          side.xrm.Navigation.navigateTo(
+            { pageType: "webresource", webresourceName: "new_/page.html", data: "a=1" },
+            { target: 1 },
+          ),
+        ).resolves.toBeDefined();
+        await expect(
+          side.xrm.Navigation.navigateTo(
+            { pageType: "entityrecord", entityName: "account", entityId: "11111111-1111-1111-1111-111111111111" },
+            { target: 2 },
+          ),
+        ).resolves.toBeDefined();
+        await expect(
+          side.xrm.Navigation.navigateTo(
+            { pageType: "entitylist", entityName: "account", viewId: "22222222-2222-2222-2222-222222222222" },
+            { target: 1 },
+          ),
+        ).resolves.toBeDefined();
+      }
+      expect(openSpy).toHaveBeenCalled();
+    } finally {
+      document.removeEventListener(standaloneDialogEvent, onDialog);
+    }
   });
 
-  it.fails("PARITY GAP: standalone Xrm.Navigation.openAlertDialog is missing", async () => {
+  it("rejects standalone alert/error dialogs clearly when no StandaloneDialogHost is mounted", async () => {
     const { standalone } = bothSides();
-    await expect(standalone.xrm.Navigation.openAlertDialog({ text: "Hi" })).resolves.toBeDefined();
-  });
-
-  it.fails("PARITY GAP: standalone Xrm.Navigation.openErrorDialog is missing", async () => {
-    const { standalone } = bothSides();
-    await expect(standalone.xrm.Navigation.openErrorDialog({ message: "Oops" })).resolves.toBeDefined();
-  });
-
-  it.fails("PARITY GAP: standalone Xrm.Navigation.openForm is missing", async () => {
-    const { standalone } = bothSides();
-    await expect(standalone.xrm.Navigation.openForm({ entityName: "account" })).resolves.toBeDefined();
-  });
-
-  it.fails("PARITY GAP: standalone Xrm.Navigation.navigateTo is missing", async () => {
-    const { standalone } = bothSides();
-    const page = { pageType: "webresource", webresourceName: "x" } as const;
-    await expect(standalone.xrm.Navigation.navigateTo(page, { target: 1 })).resolves.toBeDefined();
+    await expect(standalone.xrm.Navigation.openAlertDialog({ text: "Hi" })).rejects.toThrow(/host is not available/i);
+    await expect(standalone.xrm.Navigation.openErrorDialog({ message: "Oops" })).rejects.toThrow(
+      /host is not available/i,
+    );
   });
 });

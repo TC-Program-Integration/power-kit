@@ -16,6 +16,8 @@ export interface ColumnOptions {
   readonly required?: RequiredLevel;
   /** Kept in the audit history when auditing is on. Default true. */
   readonly audit?: boolean;
+  /** Column-level security (Field Security Profile required). Default false. */
+  readonly isSecured?: boolean;
   /** Offered in Advanced find and column filters. Default true; false for file and image columns, which Dataverse never allows. */
   readonly searchable?: boolean;
   /** The old schema name when this column replaces a renamed one: names can't change in Dataverse. */
@@ -30,6 +32,7 @@ export interface ColumnBase {
   readonly description: Label;
   readonly required: RequiredLevel;
   readonly audit: boolean;
+  readonly isSecured: boolean;
   readonly searchable: boolean;
   readonly previously: string | undefined;
 }
@@ -43,6 +46,7 @@ export function columnBase(schemaName: string, options: ColumnOptions): ColumnBa
     description: options.description,
     required: options.required ?? "none",
     audit: options.audit ?? true,
+    isSecured: options.isSecured ?? false,
     searchable: options.searchable ?? true,
     previously: options.previously,
   };

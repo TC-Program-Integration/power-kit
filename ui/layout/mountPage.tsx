@@ -8,6 +8,7 @@
 
 import { type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { StandaloneDialogHost } from "../dialog/StandaloneDialogHost";
 import { LanguageProvider } from "../i18n/language";
 import { startPreferences } from "../preferences/preferences";
 import { StandaloneLookupHost } from "../record-picker/StandaloneLookupHost";
@@ -24,6 +25,7 @@ export function mountPage(page: ReactNode): void {
         <LanguageProvider>
           {page}
           <StandaloneLookupHost />
+          <StandaloneDialogHost />
         </LanguageProvider>
       </StrictMode>,
     );

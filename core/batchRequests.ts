@@ -9,11 +9,23 @@
 /** A row's column values, as sent to Dataverse. */
 export type BatchPayload = Record<string, unknown>;
 
-/** One write in a batch: create a row, update a row, or delete a row. */
+/** One write in a batch: create, update, delete, associate, or disassociate. */
 export type BatchOperation =
   | { kind: "create"; table: string; payload: BatchPayload }
   | { kind: "update"; table: string; id: string; payload: BatchPayload }
-  | { kind: "delete"; table: string; id: string };
+  | { kind: "delete"; table: string; id: string }
+  | {
+      kind: "associate";
+      target: { table: string; id: string };
+      relationship: string;
+      related: { table: string; id: string };
+    }
+  | {
+      kind: "disassociate";
+      target: { table: string; id: string };
+      relationship: string;
+      relatedId: string;
+    };
 
 /** The part of a response that the batch reads: Xrm's own response and the standalone one both have it. */
 export interface BatchResponse {
@@ -36,7 +48,7 @@ export class BatchRequestError extends Error {
 }
 
 /** The metadata Xrm reads from every CRUD request object (operationType 2 is CRUD). */
-function crudMetadata(operationName: "Create" | "Update" | "Delete") {
+function crudMetadata(operationName: "Create" | "Update" | "Delete" | "Associate" | "Disassociate") {
   return { boundParameter: null, parameterTypes: {}, operationType: 2, operationName };
 }
 
@@ -77,8 +89,38 @@ export class DeleteRequest {
   }
 }
 
+/** An Associate request linking one related record through an N:N relationship. */
+export class AssociateRequest {
+  constructor(
+    public readonly target: { entityType: string; id: string },
+    public readonly relatedEntities: { entityType: string; id: string }[],
+    public readonly relationship: string,
+  ) {}
+
+  /** Tells Xrm which operation this is. */
+  getMetadata() {
+    return crudMetadata("Associate");
+  }
+}
+
+/** A Disassociate request unlinking one related record from an N:N relationship. */
+export class DisassociateRequest {
+  constructor(
+    public readonly target: { entityType: string; id: string },
+    public readonly relatedEntityId: string,
+    public readonly relationship: string,
+  ) {}
+
+  /** Tells Xrm which operation this is. */
+  getMetadata() {
+    return crudMetadata("Disassociate");
+  }
+}
+
 /** One request object for an operation, in the shape Xrm.WebApi.online.executeMultiple takes. */
-export function toRequest(operation: BatchOperation): CreateRequest | UpdateRequest | DeleteRequest {
+export function toRequest(
+  operation: BatchOperation,
+): CreateRequest | UpdateRequest | DeleteRequest | AssociateRequest | DisassociateRequest {
   switch (operation.kind) {
     case "create":
       return new CreateRequest(operation.table, operation.payload);
@@ -86,6 +128,18 @@ export function toRequest(operation: BatchOperation): CreateRequest | UpdateRequ
       return new UpdateRequest(operation.table, operation.id, operation.payload);
     case "delete":
       return new DeleteRequest({ entityType: operation.table, id: operation.id });
+    case "associate":
+      return new AssociateRequest(
+        { entityType: operation.target.table, id: operation.target.id },
+        [{ entityType: operation.related.table, id: operation.related.id }],
+        operation.relationship,
+      );
+    case "disassociate":
+      return new DisassociateRequest(
+        { entityType: operation.target.table, id: operation.target.id },
+        operation.relatedId,
+        operation.relationship,
+      );
   }
 }
 

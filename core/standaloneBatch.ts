@@ -2,15 +2,17 @@
  * @file standaloneBatch.ts
  * @description Xrm.WebApi.online.executeMultiple for the standalone client, on the Web API
  * $batch endpoint: one multipart/mixed batch holding one change set, so the operations are
- * saved all or nothing. Only a single change set of create, update and delete requests is
- * supported, which is all executeBatch sends.
+ * saved all or nothing.
  */
 
 import { BatchRequestError, type BatchResponse } from "./batchRequests";
+import { batchErrorMessage, parseBatchResponse } from "./standaloneBatchParse";
+
+export { parseBatchResponse } from "./standaloneBatchParse";
 
 const CRLF = "\r\n";
 
-/** What the batch needs from the standalone client: URLs of tables and rows. */
+/** What the batch needs from the standalone client: URLs of tables, rows, and N:N navigation properties. */
 export interface BatchContext {
   /** The Web API root, ending in "/". */
   base: string;
@@ -18,6 +20,8 @@ export interface BatchContext {
   entitySet: (table: string) => Promise<string>;
   /** "entityset(id)" for a row; rejects an id that is not a GUID. */
   recordPath: (table: string, id: string) => Promise<string>;
+  /** Resolves an N:N relationship schema name to its navigation property on `targetTable`. */
+  manyToManyNav?: (relationship: string, targetTable: string) => Promise<string>;
 }
 
 /** The members of a request object that the batch reads. */
@@ -26,16 +30,11 @@ interface RequestObject {
   id?: string;
   payload?: Record<string, unknown>;
   entityReference?: { entityType: string; id: string };
+  target?: { entityType: string; id: string };
+  relatedEntities?: { entityType: string; id: string }[];
+  relatedEntityId?: string;
+  relationship?: string;
   getMetadata: () => { operationName: string };
-}
-
-/** One part of the Web API response, one HTTP response. */
-interface ResponsePart {
-  status: number;
-  statusText: string;
-  headers: Record<string, string>;
-  contentId?: string;
-  body: string;
 }
 
 /** The HTTP request of one operation as a change set part. */
@@ -51,12 +50,32 @@ async function partOf(context: BatchContext, request: RequestObject, contentId: 
     body = JSON.stringify(request.payload ?? {});
   } else if (name === "Update" && request.etn && request.id) {
     line = `PATCH ${base}${await context.recordPath(request.etn, request.id)}`;
-    // If-Match * makes a missing row an error instead of creating it (upsert)
     extra = ["Content-Type: application/json", "If-Match: *"];
     body = JSON.stringify(request.payload ?? {});
   } else if (name === "Delete" && request.entityReference) {
-    const { entityType, id } = request.entityReference;
-    line = `DELETE ${base}${await context.recordPath(entityType, id)}`;
+    line = `DELETE ${base}${await context.recordPath(request.entityReference.entityType, request.entityReference.id)}`;
+  } else if (
+    name === "Associate" &&
+    request.target &&
+    request.relationship &&
+    request.relatedEntities?.[0] &&
+    context.manyToManyNav
+  ) {
+    const nav = await context.manyToManyNav(request.relationship, request.target.entityType);
+    const rel = request.relatedEntities[0];
+    line = `POST ${base}${await context.recordPath(request.target.entityType, request.target.id)}/${nav}/$ref`;
+    extra = ["Content-Type: application/json"];
+    body = JSON.stringify({ "@odata.id": `${base}${await context.recordPath(rel.entityType, rel.id)}` });
+  } else if (
+    name === "Disassociate" &&
+    request.target &&
+    request.relationship &&
+    request.relatedEntityId &&
+    context.manyToManyNav
+  ) {
+    const nav = await context.manyToManyNav(request.relationship, request.target.entityType);
+    const relId = request.relatedEntityId.replace(/[{}]/g, "");
+    line = `DELETE ${base}${await context.recordPath(request.target.entityType, request.target.id)}/${nav}(${relId})/$ref`;
   } else {
     throw new Error("Unsupported standalone operation.");
   }
@@ -91,41 +110,6 @@ export async function buildBatchBody(
   ].join(CRLF);
 }
 
-/** Splits a $batch response into its HTTP responses, in order (change set parts included). */
-export function parseBatchResponse(text: string): ResponsePart[] {
-  const lines = text.split(/\r?\n/);
-  const parts: ResponsePart[] = [];
-  let contentId: string | undefined;
-  for (let i = 0; i < lines.length; i++) {
-    const contentIdLine = /^Content-ID:\s*(\S+)/i.exec(lines[i]);
-    if (contentIdLine) contentId = contentIdLine[1];
-    const status = /^HTTP\/1\.1 (\d{3}) ?(.*)$/.exec(lines[i]);
-    if (!status) continue;
-    const headers: Record<string, string> = {};
-    for (i++; i < lines.length && lines[i] !== ""; i++) {
-      const colon = lines[i].indexOf(":");
-      if (colon > 0) headers[lines[i].slice(0, colon).trim()] = lines[i].slice(colon + 1).trim();
-    }
-    const body: string[] = [];
-    for (i++; i < lines.length && !lines[i].startsWith("--"); i++) body.push(lines[i]);
-    parts.push({ status: Number(status[1]), statusText: status[2], headers, contentId, body: body.join("\n").trim() });
-    contentId = undefined;
-    i--;
-  }
-  return parts;
-}
-
-/** The Dataverse message in an error part. */
-function messageOf(part: ResponsePart): string {
-  try {
-    const parsed = JSON.parse(part.body) as { error?: { message?: string } };
-    if (parsed.error?.message) return parsed.error.message;
-  } catch {
-    // Not JSON: fall back to the status
-  }
-  return `Dataverse request failed (${[part.status, part.statusText].filter(Boolean).join(" ")}).`;
-}
-
 /** A unique boundary for a multipart body. */
 function boundary(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
@@ -157,7 +141,7 @@ export async function executeChangeSet(context: BatchContext, requests: unknown[
   const failed = parts.find((part) => part.status >= 400);
   if (failed) {
     const position = failed.contentId === undefined ? NaN : Number(failed.contentId) - 1;
-    throw new BatchRequestError(messageOf(failed), Number.isInteger(position) ? position : undefined);
+    throw new BatchRequestError(batchErrorMessage(failed), Number.isInteger(position) ? position : undefined);
   }
   if (!response.ok) throw new BatchRequestError(`Dataverse request failed (${response.status}).`);
   return parts.map((part) => ({

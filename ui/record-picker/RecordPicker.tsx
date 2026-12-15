@@ -1,40 +1,45 @@
 /**
  * @file RecordPicker.tsx
- * @description A searchable, paginated single-record picker for standalone Dataverse pages. Its
- * wording uses the table's display name, so it works for any table.
+ * @description A searchable, paginated record picker for standalone Dataverse pages, supporting
+ * single-record or multi-record selection.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { ENGLISH_LANGUAGE_ID, errorMessage, FRENCH_LANGUAGE_ID, odataString, type StandaloneLookup } from "../../core";
 import { useLanguage, useUiStrings } from "../i18n/language";
 import "../tokens.css";
+import { PickerResults } from "./PickerResults";
 import "./record-picker.css";
 
 /** What the status line says; kept as a state (not text) so it redraws when the language changes. */
 type PickerStatus = "loading" | "select" | "none" | { error: string };
 
-/** Lets the user search a table, page through the results and pick one record. */
-export function RecordPicker({
-  lookup,
-  onClose,
-}: {
+/** Props for RecordPicker. */
+export interface RecordPickerProps {
   lookup: StandaloneLookup;
+  /** When true, users can tick several records and confirm them together. */
+  multiple?: boolean;
+  /** Initially selected records (used when `multiple` is true). */
+  selected?: readonly Xrm.LookupValue[];
   onClose: (records: Xrm.LookupValue[]) => void;
-}) {
+}
+
+/** Lets the user search a table, page through the results and pick one or more records. */
+export function RecordPicker({ lookup, multiple = false, selected = [], onClose }: RecordPickerProps) {
   const strings = useUiStrings();
   const { language } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const revision = useRef({ value: 0 });
   const [rows, setRows] = useState<Xrm.LookupValue[]>([]);
+  const [picked, setPicked] = useState<Xrm.LookupValue[]>(() => [...selected]);
   const [nextLink, setNextLink] = useState("");
   const [status, setStatus] = useState<PickerStatus>("loading");
   const { base, info, table, request } = lookup;
-  const labels = info.DisplayName;
   const code = language === "fr" ? FRENCH_LANGUAGE_ID : ENGLISH_LANGUAGE_ID;
   const noun = (
-    labels?.LocalizedLabels?.find((label) => label.LanguageCode === code)?.Label ??
-    labels?.UserLocalizedLabel?.Label ??
+    info.DisplayName?.LocalizedLabels?.find((l) => l.LanguageCode === code)?.Label ??
+    info.DisplayName?.UserLocalizedLabel?.Label ??
     strings.record
   ).toLowerCase();
   const article = /^[aeiou]/.test(noun) ? "an" : "a";
@@ -87,6 +92,10 @@ export function RecordPicker({
     };
   }, []);
 
+  const toggleRow = (row: Xrm.LookupValue) => {
+    setPicked((prev) => (prev.some((r) => r.id === row.id) ? prev.filter((r) => r.id !== row.id) : [...prev, row]));
+  };
+
   return (
     <dialog
       ref={dialog}
@@ -121,22 +130,28 @@ export function RecordPicker({
               ? strings.noMatches
               : status.error}
       </p>
-      <div className="pp-record-picker-results">
-        {rows.map((row) => (
-          <button
-            key={row.id}
-            type="button"
-            onClick={() => {
-              onClose([row]);
-            }}
-          >
-            {row.name}
-          </button>
-        ))}
-      </div>
+      <PickerResults
+        rows={rows}
+        multiple={multiple}
+        picked={picked}
+        onToggle={toggleRow}
+        onChoose={(row) => {
+          onClose([row]);
+        }}
+      />
       {nextLink && (
         <button type="button" onClick={() => void load(true)}>
           {strings.moreResults}
+        </button>
+      )}
+      {multiple && (
+        <button
+          type="button"
+          onClick={() => {
+            onClose(picked);
+          }}
+        >
+          {language === "fr" ? `Confirmer (${picked.length})` : `Confirm (${picked.length})`}
         </button>
       )}
       <button

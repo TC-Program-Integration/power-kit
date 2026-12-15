@@ -1,15 +1,20 @@
 /**
  * @file DataTable.tsx
- * @description A table of records with sortable columns and optional row selection.
+ * @description A table of records with sortable columns (controlled or uncontrolled), optional row
+ * selection (with indeterminate Select All), and a loading state.
  */
 
 import { type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
 import { useLanguage, useUiStrings } from "../i18n/language";
 import { useLeavingList } from "../motion/useLeavingList";
+import { Spinner } from "../spinner/Spinner";
 import "../tokens.css";
 import "./table.css";
 import "./table-motion.css";
-import { type SortDirection, type SortValue, sortRows } from "./sortRows";
+import { type SortValue, sortRows } from "./sortRows";
+import { TableHead, type TableSort } from "./TableHead";
+
+export type { TableSort } from "./TableHead";
 
 /** One column of the table. */
 export interface Column<Row> {
@@ -34,6 +39,12 @@ export interface DataTableProps<Row> {
   selectable?: boolean;
   selected?: readonly string[];
   onSelect?: (ids: string[]) => void;
+  /** Controlled sort state; omit for internal client-side sorting. */
+  sort?: TableSort | null;
+  /** Called when a sortable header is clicked. */
+  onSortChange?: (sort: TableSort) => void;
+  /** Shows a loading indicator instead of `emptyText` while rows are being fetched. */
+  loading?: boolean;
   /** Shown when there are no rows; the default is the kit's "Nothing to show." text. */
   emptyText?: string;
   /** Extra attributes for a row (a drag handle, a class): `className` is added to the table's own. */
@@ -55,78 +66,58 @@ export function DataTable<Row>({
   selectable,
   selected = [],
   onSelect,
+  sort: controlledSort,
+  onSortChange,
+  loading = false,
   emptyText,
   rowProps,
 }: DataTableProps<Row>) {
   const strings = useUiStrings();
   const locale = useLanguage().language === "fr" ? "fr-CA" : "en-CA";
-  const [sort, setSort] = useState<{ key: string; direction: SortDirection } | null>(null);
+  const [internalSort, setInternalSort] = useState<TableSort | null>(null);
+  const sort = controlledSort !== undefined ? controlledSort : internalSort;
+
   const shown = useMemo(() => {
     const column = columns.find((c) => c.key === sort?.key);
     return column?.sortValue && sort ? sortRows(rows, column.sortValue, sort.direction, locale) : rows;
   }, [columns, locale, rows, sort]);
+
   const ids = shown.map(rowKey);
-  // A row that is removed (filtered out, say) slides away instead of vanishing.
   const display = useLeavingList(shown, rowKey);
   const allSelected = ids.length > 0 && ids.every((id) => selected.includes(id));
+  const someSelected = ids.some((id) => selected.includes(id));
 
   const toggleSort = (key: string) => {
-    setSort((now) => ({ key, direction: now?.key === key && now.direction === "asc" ? "desc" : "asc" }));
+    const next: TableSort = { key, direction: sort?.key === key && sort.direction === "asc" ? "desc" : "asc" };
+    if (controlledSort === undefined) setInternalSort(next);
+    onSortChange?.(next);
   };
   const toggleRow = (id: string) =>
     onSelect?.(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
+  const colSpan = columns.length + (selectable ? 1 : 0);
 
   return (
-    <table className="pp-table">
+    <table className="pp-table" aria-busy={loading || undefined}>
       <caption>{caption}</caption>
-      <thead>
-        <tr>
-          {selectable ? (
-            <th scope="col" className="pp-table-check">
-              <input
-                type="checkbox"
-                aria-label={strings.selectAll}
-                checked={allSelected}
-                onChange={() => onSelect?.(allSelected ? [] : ids)}
-              />
-            </th>
-          ) : null}
-          {columns.map((column) => (
-            <th
-              key={column.key}
-              scope="col"
-              className={column.align === "right" ? "pp-right" : undefined}
-              aria-sort={
-                sort?.key === column.key
-                  ? sort.direction === "asc"
-                    ? "ascending"
-                    : "descending"
-                  : column.sortValue
-                    ? "none"
-                    : undefined
-              }
-            >
-              {column.sortValue ? (
-                <button
-                  type="button"
-                  className="pp-table-sort"
-                  onClick={() => {
-                    toggleSort(column.key);
-                  }}
-                >
-                  {column.header}
-                </button>
-              ) : (
-                column.header
-              )}
-            </th>
-          ))}
-        </tr>
-      </thead>
+      <TableHead
+        columns={columns.map((c) => ({ key: c.key, header: c.header, sortable: Boolean(c.sortValue), align: c.align }))}
+        selectable={selectable}
+        allSelected={allSelected}
+        someSelected={someSelected}
+        sort={sort}
+        onToggleAll={() => onSelect?.(allSelected ? [] : ids)}
+        onToggleSort={toggleSort}
+      />
       <tbody>
-        {display.length === 0 ? (
+        {loading && display.length === 0 ? (
           <tr>
-            <td className="pp-table-empty" colSpan={columns.length + (selectable ? 1 : 0)}>
+            <td className="pp-table-empty" colSpan={colSpan}>
+              <Spinner label={strings.loading} />
+            </td>
+          </tr>
+        ) : display.length === 0 ? (
+          <tr>
+            <td className="pp-table-empty" colSpan={colSpan}>
               {emptyText ?? strings.nothingToShow}
             </td>
           </tr>

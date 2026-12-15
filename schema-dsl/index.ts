@@ -17,7 +17,19 @@ export {
   type FormTab,
   type FormType,
 } from "./model/form";
-export { view, type View, type ViewColumn, type ViewOptions, type ViewSort } from "./model/view";
+export {
+  view,
+  type ResolvedViewCondition,
+  type View,
+  type ViewColumn,
+  type ViewCondition,
+  type ViewFilterOperator,
+  type ViewOptions,
+  type ViewQueryType,
+  type ViewSort,
+} from "./model/view";
+export { generateTypes, type ColumnReadType, type PayloadOf, type RecordOf } from "./codegen/types";
+export { diffSchemas, formatDiff, type SchemaChange, type SchemaDiff } from "./diff";
 export * from "./core/label";
 export { defineProject, type FlowsSolution, type Project, type ProjectOptions, type ValueStyle } from "./model/project";
 export { serialize, FORMAT_VERSION, type Json, type SerializeOptions } from "./serialize";

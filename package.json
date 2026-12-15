@@ -20,13 +20,20 @@
     "core",
     "ui",
     "schema-dsl",
+    "tools/preview",
     "README.md",
     "LICENSE"
   ],
   "exports": {
     "./core": "./core/index.ts",
     "./ui": "./ui/index.ts",
+    "./ui/chart": "./ui/chart/index.ts",
+    "./ui/scheduler": "./ui/scheduler/index.ts",
     "./schema-dsl": "./schema-dsl/index.ts",
+    "./preview": {
+      "types": "./tools/preview/index.d.ts",
+      "default": "./tools/preview/index.js"
+    },
     "./*": "./*"
   },
   "sideEffects": [

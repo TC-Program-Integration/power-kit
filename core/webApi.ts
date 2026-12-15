@@ -4,6 +4,7 @@
  * paths, and requests the Xrm.WebApi wrapper does not cover (metadata endpoints).
  */
 
+import { fetchWithRetry, type RetryOptions } from "./fetchRetry";
 import { getXrm } from "./xrm";
 
 /** Default Web API version for direct requests. */
@@ -64,21 +65,35 @@ export class WebApiError extends Error {
   }
 }
 
+/** Options for direct Web API requests (cancellation and 429/503 retry). */
+export interface RequestOptions {
+  signal?: AbortSignal;
+  retry?: RetryOptions | false;
+}
+
 /**
  * GETs a Web API path relative to /api/data/<version>/ with the signed-in user's session.
  * Use for endpoints Xrm.WebApi does not wrap, such as EntityDefinitions.
  */
-export async function getJson<T>(relativeUrl: string, version = WEB_API_VERSION): Promise<T> {
+export async function getJson<T>(
+  relativeUrl: string,
+  version = WEB_API_VERSION,
+  options: RequestOptions = {},
+): Promise<T> {
   const clientUrl = getXrm().Utility.getGlobalContext().getClientUrl();
-  const response = await fetch(`${clientUrl}/api/data/${version}/${relativeUrl}`, {
-    headers: {
-      Accept: "application/json",
-      "OData-MaxVersion": "4.0",
-      "OData-Version": "4.0",
-      Prefer: 'odata.include-annotations="*"',
+  const response = await fetchWithRetry(
+    `${clientUrl}/api/data/${version}/${relativeUrl}`,
+    {
+      headers: {
+        Accept: "application/json",
+        "OData-MaxVersion": "4.0",
+        "OData-Version": "4.0",
+        Prefer: 'odata.include-annotations="*"',
+      },
+      credentials: "same-origin",
     },
-    credentials: "same-origin",
-  });
+    options.retry === false ? false : { ...options.retry, signal: options.signal },
+  );
   if (!response.ok) {
     let message = response.statusText;
     try {
