@@ -1,18 +1,22 @@
 /**
  * @file useFormFactor.ts
  * @description What kind of screen the page is on, for the few things CSS cannot decide (which panel starts open, which
- * choices are offered). The widths are the ones the CSS uses (responsive.css): a web resource runs in an iframe, so the
- * width of its viewport is the width of its pane, whatever the device. Below SHEET_BELOW the side panels are sheets
+ * choices are offered). The widths match the CSS breakpoints in `responsive.css`: a web resource runs in an iframe, so
+ * the width of its viewport is the width of its pane, whatever the device. Below SHEET_BELOW the side panels are sheets
  * that slide over the page, because a 240px panel, a gap and seven day columns of 44px need about 800px; below
  * COMPACT_BELOW the controls show only their icons. `coarse` is a touch screen (a finger is about 44px, not 32).
  */
 
 import { useSyncExternalStore } from "react";
 
-/** Below this width (CSS px) the side panels are sheets over the page, not columns beside it. */
-export const SHEET_BELOW = 800;
-/** Below this width the controls show only their icons. */
+/** Below this width (CSS px) buttons that show icon + text show icons only (`--pp-bp-compact`). */
 export const COMPACT_BELOW = 480;
+/** Below this width (CSS px) dialogs become bottom sheets (`--pp-bp-dialog`). */
+export const DIALOG_BELOW = 600;
+/** Below this width (CSS px) tables switch to stacked row cards (`--pp-bp-table`). */
+export const TABLE_BELOW = 720;
+/** Below this width (CSS px) side panels are sheets over the page (`--pp-bp-sheet`). */
+export const SHEET_BELOW = 800;
 
 /** The kind of screen. */
 export interface FormFactor {

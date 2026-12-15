@@ -33,7 +33,7 @@
 }
 .rbc-time-gutter .rbc-time-slot {
   padding: 2px 8px;
-  font-size: calc(12 / 14 * 1rem);
+  font-size: var(--sc-text-meta);
   color: var(--pp-muted);
   text-align: right;
 }

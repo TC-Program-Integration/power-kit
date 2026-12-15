@@ -32,7 +32,8 @@
 .pp-table-sort {
   font: inherit;
   color: inherit;
-  padding: 0;
+  min-height: var(--pp-target);
+  padding: 0 4px;
   border: 0;
   background: none;
   cursor: pointer;

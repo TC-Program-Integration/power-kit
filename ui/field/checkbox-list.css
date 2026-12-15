@@ -22,6 +22,7 @@
   display: inline-flex;
   gap: 6px;
   align-items: center;
+  min-height: var(--pp-target);
   font-weight: normal;
 }
 .pp-field .pp-checkbox input {

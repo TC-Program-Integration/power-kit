@@ -8,7 +8,7 @@
 }
 .pp-dl-item dt {
   color: var(--pp-muted);
-  font-size: 0.85em;
+  font-size: var(--pp-text-xs);
 }
 .pp-dl-item dd {
   margin: 2px 0 0;

@@ -9,7 +9,7 @@
   flex: none;
   min-width: 64px;
   padding: 6px 8px;
-  font-size: calc(12 / 14 * 1rem);
+  font-size: var(--sc-text-meta);
   color: var(--pp-muted);
   background: var(--pp-surface-alt);
   border-bottom: 1px solid var(--pp-border);
@@ -99,8 +99,8 @@
 }
 .pp-sc-range {
   margin: 0;
-  font-size: calc(20 / 14 * 1rem);
-  font-weight: 600;
+  font-size: var(--sc-text-title);
+  font-weight: var(--pp-weight-strong);
   color: var(--pp-text);
 }
 .pp-sc-backlog {
@@ -126,7 +126,7 @@
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  font-size: calc(13 / 14 * 1rem);
+  font-size: var(--pp-text-sm);
   color: var(--pp-text);
 }
 .pp-sc-legend li {
@@ -155,5 +155,5 @@
 .pp-sc-hint {
   margin: 0 0 6px;
   color: var(--pp-muted);
-  font-size: calc(12 / 14 * 1rem);
+  font-size: var(--sc-text-meta);
 }

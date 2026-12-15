@@ -29,7 +29,7 @@
 .pp-table-sort::after {
   content: " \25B2";
   display: inline-block;
-  font-size: 0.7em;
+  font-size: var(--pp-text-xs);
   opacity: 0.3;
   transition:
     opacity var(--pp-base) var(--pp-ease),

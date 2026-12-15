@@ -1,45 +1,159 @@
 .pp-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: var(--pp-text-sm);
+  font-weight: var(--pp-weight-strong);
+  line-height: 1.4;
+  padding: 5px 12px;
+  border-radius: var(--pp-radius-sm);
+  border: 1px solid var(--pp-accent);
+  background: var(--pp-accent);
+  color: var(--pp-on-accent, #ffffff);
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: var(--pp-target);
+  vertical-align: middle;
+  white-space: nowrap;
+  transition:
+    background-color var(--pp-fast) var(--pp-ease),
+    border-color var(--pp-fast) var(--pp-ease),
+    color var(--pp-fast) var(--pp-ease),
+    box-shadow var(--pp-base) var(--pp-ease);
+}
+
+.pp-button-content {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font: inherit;
-  font-size: calc(13 / 14 * 1rem);
-  line-height: 1.4;
-  padding: 5px 12px;
-  border-radius: 4px;
-  border: 1px solid var(--pp-accent);
-  background: var(--pp-accent);
-  color: var(--pp-on-accent, #fff);
-  cursor: pointer;
-  box-sizing: border-box;
-  min-height: calc(var(--pp-target) - 2px);
-  vertical-align: middle;
-  white-space: nowrap;
 }
+
+.pp-button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .pp-button svg {
   display: block;
   flex-shrink: 0;
   width: 14px;
   height: 14px;
 }
+
+.pp-button.pp-icon-only {
+  min-width: var(--pp-target);
+  padding: 0;
+}
+
+.pp-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-accent) 88%, var(--pp-on-accent));
+  border-color: color-mix(in srgb, var(--pp-accent) 88%, var(--pp-on-accent));
+}
+
+.pp-button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-accent) 78%, var(--pp-on-accent));
+}
+
 .pp-button.pp-secondary {
-  background: transparent;
+  background: var(--pp-surface);
   color: var(--pp-accent);
 }
+
+.pp-button.pp-secondary:hover:not(:disabled) {
+  background: var(--pp-accent-tint);
+}
+
+.pp-button.pp-secondary:active:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-accent) 20%, var(--pp-surface));
+}
+
 .pp-button.pp-danger {
   border-color: var(--pp-error);
   background: var(--pp-error);
+  color: var(--pp-on-accent, #ffffff);
 }
+
+.pp-button.pp-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-error) 88%, var(--pp-on-accent));
+}
+
 .pp-button.pp-danger.pp-secondary {
-  background: transparent;
+  background: var(--pp-surface);
   color: var(--pp-error);
 }
-.pp-button:focus-visible {
-  outline: 2px solid var(--pp-text);
-  outline-offset: 2px;
+
+.pp-button.pp-danger.pp-secondary:hover:not(:disabled) {
+  background: var(--pp-error-tint);
 }
+
+.pp-button.pp-subtle {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pp-text);
+  font-weight: normal;
+}
+
+.pp-button.pp-subtle:hover:not(:disabled) {
+  background: var(--pp-surface-alt);
+}
+
+.pp-button.pp-subtle:active:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-border) 25%, var(--pp-surface));
+}
+
+.pp-button.pp-link {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pp-accent);
+  padding: 4px 6px;
+  font-weight: normal;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pp-button.pp-link:hover:not(:disabled) {
+  background: var(--pp-accent-tint);
+}
+
+/* Visible disabled state preserving >= 3:1 (in practice >= 5.7:1) contrast for labels against surface. */
 .pp-button:disabled {
-  opacity: 0.5;
+  background: var(--pp-surface-alt);
+  border-color: var(--pp-border);
+  color: var(--pp-muted);
   cursor: default;
+}
+
+.pp-button.pp-link:disabled,
+.pp-button.pp-subtle:disabled {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pp-muted);
+}
+
+.pp-button.pp-busy .pp-button-content {
+  visibility: hidden;
+}
+
+.pp-button-spinner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--pp-border);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: pp-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-button {
+    transition: none;
+  }
+  .pp-button-spinner {
+    animation-duration: 3s;
+  }
 }

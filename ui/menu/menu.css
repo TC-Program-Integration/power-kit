@@ -15,11 +15,12 @@
   z-index: 60;
   display: grid;
   min-width: 180px;
+  max-width: calc(100vw - 16px);
   padding: 4px;
   background: var(--pp-surface);
   border: 1px solid var(--pp-border);
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+  border-radius: var(--pp-radius-md);
+  box-shadow: var(--pp-shadow-raised);
   transform-origin: top right;
   animation: pp-drop-in var(--pp-base) var(--pp-ease);
 }

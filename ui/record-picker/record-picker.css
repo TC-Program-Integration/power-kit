@@ -1,25 +1,28 @@
 .pp-record-picker {
-  width: min(600px, 85vw);
+  width: min(600px, calc(100vw - 24px));
   max-height: 80vh;
   border: 1px solid var(--pp-border);
-  border-radius: 6px;
+  border-radius: var(--pp-radius-md);
   padding: 24px;
-  font: 1rem/1.5 var(--pp-font);
+  font: var(--pp-text-md) / var(--pp-leading) var(--pp-font);
+  box-shadow: var(--pp-shadow-overlay);
 }
 .pp-record-picker::backdrop {
   background: #0006;
 }
 .pp-record-picker form {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .pp-record-picker input {
-  flex: 1;
+  flex: 1 1 160px;
   min-width: 0;
   padding: 8px;
 }
 .pp-record-picker button {
   font: inherit;
+  min-height: var(--pp-target);
   padding: 8px 12px;
   cursor: pointer;
 }
@@ -29,10 +32,12 @@
   margin-bottom: 16px;
 }
 .pp-record-picker-results button {
+  min-height: var(--pp-target);
   text-align: left;
   color: var(--pp-accent);
   background: var(--pp-surface);
   border: 1px solid var(--pp-surface-alt);
+  border-radius: var(--pp-radius-sm);
 }
 .pp-record-picker [hidden] {
   display: none;

@@ -1,7 +1,9 @@
 @import "./field/select.css";
 @import "./motion/motion.css";
 @import "./theme/theme.css";
+@import "./theme/forced-colors.css";
 @import "./responsive/responsive.css";
+@import "./utilities/utilities.css";
 /* Design tokens of the UI components. Colours follow Fluent, the model-driven app's design system.
    Set these in a feature's page.css to restyle one page. */
 :root {
@@ -17,14 +19,44 @@
   --pp-error: #a4262c;
   --pp-success: #107c10;
   --pp-warning: #8a5a00;
+  --pp-info: #005a9e;
   --pp-surface: #ffffff;
   --pp-surface-alt: #f3f2f1;
+  --pp-page-bg: color-mix(in srgb, var(--pp-text) 4%, var(--pp-surface));
+  /* 12% status tints on surface: every status colour keeps >= 4.5:1 contrast on its own tint. */
+  --pp-accent-tint: color-mix(in srgb, var(--pp-accent) 12%, var(--pp-surface));
+  --pp-error-tint: color-mix(in srgb, var(--pp-error) 12%, var(--pp-surface));
+  --pp-success-tint: color-mix(in srgb, var(--pp-success) 12%, var(--pp-surface));
+  --pp-warning-tint: color-mix(in srgb, var(--pp-warning) 12%, var(--pp-surface));
+  --pp-info-tint: color-mix(in srgb, var(--pp-info) 12%, var(--pp-surface));
   --pp-chart-1: #0f6cbd;
   --pp-chart-2: #107c10;
   --pp-chart-3: #c19c00;
   --pp-chart-4: #a4262c;
   --pp-chart-5: #8764b8;
   --pp-chart-6: #038387;
+  /* Type scale on the fluid root (14px at 360px wide to 16px at 1920px). */
+  --pp-text-xs: calc(12 / 14 * 1rem);
+  --pp-text-sm: calc(13 / 14 * 1rem);
+  --pp-text-md: 1rem;
+  --pp-text-lg: calc(16 / 14 * 1rem);
+  --pp-text-xl: calc(20 / 14 * 1rem);
+  --pp-text-2xl: calc(24 / 14 * 1rem);
+  --pp-leading-tight: 1.25;
+  --pp-leading: 1.5;
+  --pp-weight-strong: 600;
+  /* Shape & elevation tokens (Fluent shadow ramp). */
+  --pp-radius-sm: 4px;
+  --pp-radius-md: 6px;
+  --pp-radius-lg: 8px;
+  --pp-radius-pill: 999px;
+  --pp-shadow-card: 0 0 2px rgb(0 0 0 / 12%), 0 2px 4px rgb(0 0 0 / 14%);
+  --pp-shadow-raised: 0 4px 16px rgb(0 0 0 / 18%);
+  --pp-shadow-overlay: 0 8px 32px rgb(0 0 0 / 30%);
+  /* Focus ring tokens. */
+  --pp-focus-ring-width: 2px;
+  --pp-focus-ring-offset: 2px;
+  --pp-focus-ring-colour: var(--pp-accent);
   /* Fluid sizes. Each is a straight line between two design widths, held flat outside them:
        value = low + (high - low) * (width - from) / (to - from), written as clamp(low, a + b * vw, high) with
        b = 100 * (high - low) / (to - from) and a = low - b * from / 100.
@@ -37,6 +69,27 @@
   /* The font of the model-driven app that hosts the page (Segoe UI), so the page matches the app around it. */
   --pp-font:
     "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Zero-specificity default focus ring so any component can override without fighting selector weight.
+   Note for interactive SVG elements (`svg [tabindex]`): CSS `outline` cannot render around SVG child shapes
+   in every browser; highlight focused SVG shapes via `stroke: var(--pp-focus-ring-colour); stroke-width: 2px;`. */
+:where(
+  button,
+  a[href],
+  summary,
+  select,
+  input,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="option"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: var(--pp-focus-ring-width) solid var(--pp-focus-ring-colour);
+  outline-offset: var(--pp-focus-ring-offset);
 }
 
 /* Buttons, fields and dialogs do not inherit the page font by default. */

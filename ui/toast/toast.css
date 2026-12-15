@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 360px;
+  max-width: min(360px, calc(100vw - 32px));
 }
 
 .pp-toast {
@@ -16,28 +16,35 @@
   gap: 12px;
   padding: 10px 14px;
   border: 1px solid var(--pp-border);
-  border-left: 4px solid var(--pp-accent, #0f6cbd);
-  border-radius: var(--pp-radius, 4px);
-  background: var(--pp-surface, #ffffff);
-  color: var(--pp-text, #242424);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  border-left: 4px solid var(--pp-info);
+  border-radius: var(--pp-radius-sm);
+  background: var(--pp-surface);
+  color: var(--pp-text);
+  box-shadow: var(--pp-shadow-raised);
+  overflow-wrap: anywhere;
 }
 
 .pp-toast-success {
-  border-left-color: var(--pp-success, #107c10);
+  border-left-color: var(--pp-success);
 }
 
 .pp-toast-warning {
-  border-left-color: var(--pp-warning, #c19c00);
+  border-left-color: var(--pp-warning);
 }
 
 .pp-toast-error {
-  border-left-color: var(--pp-danger, #c50f1f);
+  border-left-color: var(--pp-error);
 }
 
 .pp-toast-dismiss {
-  padding: 2px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pp-target);
+  min-height: var(--pp-target);
+  padding: 0;
   border: none;
+  border-radius: var(--pp-radius-sm);
   background: transparent;
   color: inherit;
   cursor: pointer;

@@ -6,7 +6,7 @@
   padding: 0;
 }
 .pp-section > legend {
-  font-size: calc(16 / 14 * 1rem);
-  font-weight: 600;
+  font-size: var(--pp-text-lg);
+  font-weight: var(--pp-weight-strong);
   padding: 0 0 4px;
 }

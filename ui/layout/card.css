@@ -1,0 +1,35 @@
+.pp-card {
+  display: grid;
+  gap: var(--pp-gap);
+  padding: var(--pp-pad-y) var(--pp-pad-x);
+  background: var(--pp-surface);
+  color: var(--pp-text);
+  /* Transparent border stays invisible normally and surfaces a solid boundary in forced-colors mode. */
+  border: 1px solid transparent;
+  border-radius: var(--pp-radius-lg);
+  box-shadow: var(--pp-shadow-card);
+  min-width: 0;
+}
+
+.pp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px var(--pp-gap);
+}
+
+.pp-card-title {
+  margin: 0;
+  font-size: var(--pp-text-lg);
+  font-weight: var(--pp-weight-strong);
+  line-height: var(--pp-leading-tight);
+  color: var(--pp-text);
+}
+
+.pp-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

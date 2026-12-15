@@ -3,9 +3,13 @@
   gap: var(--pp-gap);
   padding: var(--pp-pad-y) var(--pp-pad-x);
   max-width: 760px;
-  font: 1rem/1.4 var(--pp-font);
+  font: var(--pp-text-md) / var(--pp-leading) var(--pp-font);
   color: var(--pp-text);
   background: var(--pp-surface);
+}
+
+.pp-page-bg {
+  background: var(--pp-page-bg);
 }
 
 /* Buttons in the title row (the page's titleActions) share the first row with the heading, at its right end and
@@ -30,7 +34,7 @@
 /* The page's title is a line of the tool, not a poster: the model-driven app around it already says where you are. */
 .pp-page > h1 {
   margin: 0;
-  font-size: calc(20 / 14 * 1rem);
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: var(--pp-text-xl);
+  font-weight: var(--pp-weight-strong);
+  line-height: var(--pp-leading-tight);
 }

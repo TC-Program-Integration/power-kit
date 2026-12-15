@@ -12,8 +12,13 @@
     --pp-error: #f1707b;
     --pp-success: #92c353;
     --pp-warning: #f7c46c;
+    --pp-info: #62abf5;
     --pp-surface: #1f1e1d;
     --pp-surface-alt: #2b2a29;
+    --pp-page-bg: color-mix(in srgb, #000000 40%, var(--pp-surface));
+    --pp-shadow-card: 0 0 0 1px color-mix(in srgb, var(--pp-text) 16%, transparent), 0 2px 6px rgb(0 0 0 / 45%);
+    --pp-shadow-raised: 0 0 0 1px color-mix(in srgb, var(--pp-text) 16%, transparent), 0 6px 20px rgb(0 0 0 / 55%);
+    --pp-shadow-overlay: 0 0 0 1px color-mix(in srgb, var(--pp-text) 20%, transparent), 0 10px 32px rgb(0 0 0 / 65%);
     --pp-chart-1: #479ef5;
     --pp-chart-2: #92c353;
     --pp-chart-3: #e8c33e;
@@ -31,8 +36,13 @@
     --pp-error: #750b1c;
     --pp-success: #0b5a0b;
     --pp-warning: #5c3c00;
+    --pp-info: #004578;
     --pp-surface: #ffffff;
     --pp-surface-alt: #edebe9;
+    --pp-page-bg: var(--pp-surface-alt);
+    --pp-shadow-card: 0 0 0 1px var(--pp-border);
+    --pp-shadow-raised: 0 0 0 1px var(--pp-border);
+    --pp-shadow-overlay: 0 0 0 2px var(--pp-border);
   }
   :root[data-theme="dark"][data-contrast="high"] {
     --pp-text: #ffffff;
@@ -43,8 +53,13 @@
     --pp-error: #ff99a4;
     --pp-success: #b5e07a;
     --pp-warning: #ffd98a;
+    --pp-info: #82c6ff;
     --pp-surface: #000000;
     --pp-surface-alt: #1f1e1d;
+    --pp-page-bg: var(--pp-surface-alt);
+    --pp-shadow-card: 0 0 0 1px var(--pp-border);
+    --pp-shadow-raised: 0 0 0 1px var(--pp-border);
+    --pp-shadow-overlay: 0 0 0 2px var(--pp-border);
   }
 
   /* Strong focus: a thick ring with a halo, so the place the keyboard is at is never in doubt. */

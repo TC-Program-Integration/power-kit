@@ -1,4 +1,5 @@
 @import "./motion-modes.css";
+@import "./motion-utilities.css";
 /* Motion: one set of durations and one easing, so every animation of the kit has the same feel. Motion never
    carries meaning by itself (words, colours and shapes do), and with reduced motion everything just appears. */
 :root {
@@ -23,6 +24,11 @@
   from {
     opacity: 0;
     transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

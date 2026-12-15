@@ -11,19 +11,24 @@ import "./page.css";
 import "./row.css";
 import "./section.css";
 
-/** The page: a heading and the sections of the form. `titleActions` sit at the right end of the title row. */
-export function Page({
-  title,
-  titleActions,
-  children,
-}: {
+/** Background surface style for a Page. */
+export type PageBackground = "surface" | "app";
+
+/** The props of Page. */
+export interface PageProps {
   title: Localized;
   titleActions?: ReactNode;
+  /** "surface" (default) uses `--pp-surface`; "app" uses the tinted `--pp-page-bg` behind cards. */
+  background?: PageBackground;
   children: ReactNode;
-}) {
+}
+
+/** The page: a heading and the sections of the form. `titleActions` sit at the right end of the title row. */
+export function Page({ title, titleActions, background = "surface", children }: PageProps) {
   const { language } = useLanguage();
+  const className = background === "app" ? "pp-page pp-page-bg" : "pp-page";
   return (
-    <main className="pp-page">
+    <main className={className}>
       <h1>{localize(title, language)}</h1>
       {titleActions && <div className="pp-page-actions">{titleActions}</div>}
       {children}

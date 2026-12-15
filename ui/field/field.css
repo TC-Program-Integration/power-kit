@@ -16,12 +16,12 @@
 .pp-hint {
   margin: 0;
   color: var(--pp-muted);
-  font-size: calc(12 / 14 * 1rem);
+  font-size: var(--pp-text-xs);
 }
 .pp-error {
   margin: 0;
   color: var(--pp-error);
-  font-size: calc(12 / 14 * 1rem);
+  font-size: var(--pp-text-xs);
 }
 .pp-field input,
 .pp-field select,

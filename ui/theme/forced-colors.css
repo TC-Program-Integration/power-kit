@@ -1,0 +1,47 @@
+/* Windows High Contrast / forced-colors pass: keeps every interactive and structural boundary visible using system colours. */
+@media (forced-colors: active) {
+  .pp-card,
+  .pp-badge,
+  .pp-alert,
+  .pp-toast,
+  .pp-segmented,
+  .pp-sc .rbc-event,
+  .pp-tg-bar {
+    border: 1px solid CanvasText;
+  }
+
+  .pp-alert {
+    border-left-width: 4px;
+  }
+
+  .pp-segment[aria-checked="true"] {
+    border: 1px solid Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .pp-tab[aria-selected="true"] {
+    border-bottom-color: Highlight;
+    color: Highlight;
+  }
+
+  .pp-sc .rbc-event.rbc-selected,
+  .pp-tg-selected {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .pp-button {
+    border-color: ButtonText;
+  }
+
+  .pp-button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

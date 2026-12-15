@@ -11,6 +11,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: var(--pp-target);
   padding: 8px 12px;
   color: var(--pp-text);
 }
@@ -38,5 +39,5 @@
 .pp-item-secondary,
 .pp-item-list-empty {
   color: var(--pp-muted);
-  font-size: 0.85em;
+  font-size: var(--pp-text-xs);
 }

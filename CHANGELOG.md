@@ -7,6 +7,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-15
+
+### Added
+
+- UI tokens & themes: fluid type scale (`--pp-text-xs`..`--pp-text-2xl`, `--pp-leading-tight`, `--pp-leading`,
+  `--pp-weight-strong`), shape & elevation tokens (`--pp-radius-sm/md/lg/pill`, `--pp-shadow-card/raised/overlay`),
+  `--pp-page-bg`, semantic `--pp-info` plus 12% tint helpers (`--pp-*-tint`), `--pp-focus-ring-*` tokens with a
+  zero-specificity `:where(...):focus-visible` default, and Windows `@media (forced-colors: active)` boundaries
+  across light, dark, high contrast, and dark + high contrast themes.
+- UI layout & utilities: `<Card>` (`.pp-card`), `<Page background="app">` (`.pp-page-bg`), `<VisuallyHidden>`,
+  `.pp-sr-only`, `.pp-truncate`, `.pp-wrap-anywhere`, `.pp-stagger`, `.pp-skeleton`, `DIALOG_BELOW`, and `TABLE_BELOW`.
+- UI feedback & async: `<Button>` optional `id`, `variant` (`"primary" | "secondary" | "danger" | "link" | "subtle"`),
+  `icon`, `iconOnly`, `busy`, `type`, and WCAG-compliant disabled labels; `<Alert>` `action`, `onDismiss`, `details`,
+  and `info` semantic styling; `<Badge tone="info">`; `<EmptyState>`; `<LoadingState>` and `Spinner` `size`/`delay`;
+  and `useAsync(load, deps)`.
+- UI tests: WCAG 2.2 AA contrast verification across all four themes (`test/unit/ui/contrast.test.ts`),
+  component/axe checks, `useAsync` race-condition tests, and responsive/motion/forced-colors CSS assertions.
+
+### Changed
+
+- Migrated all kit component and scheduler stylesheets onto `--pp-text-*`, `--pp-radius-*`, `--pp-shadow-*`, and
+  `--pp-fast/base/slow` + `--pp-ease` motion tokens (preserving `--sc-text-*` aliases for scheduler consumers).
+- Expanded coarse-pointer `--pp-target` (44px) coverage to checkboxes, switches, segmented items, dialog/toast
+  dismiss buttons, record-picker results, table sort buttons, and scheduler controls, and constrained overlay widths
+  for 320px viewports.
+
 ## [2.6.0] - 2026-12-15
 
 ### Added
@@ -42,5 +68,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `engines.node` is now `>=22` (was `>=24 <25`), so Node 26 is allowed. Node 20 is end of life.
 - CI runs `pnpm check` on Node 22, 24 and 26; the package is packed once, on Node 24. `.nvmrc` stays on 24.
 
-[Unreleased]: https://github.com/TC-Program-Integration/power-kit/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/TC-Program-Integration/power-kit/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/TC-Program-Integration/power-kit/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/TC-Program-Integration/power-kit/compare/v2.5.2...v2.6.0

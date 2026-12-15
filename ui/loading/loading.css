@@ -1,0 +1,6 @@
+.pp-loading-state {
+  display: grid;
+  place-items: center;
+  padding: var(--pp-pad-y) var(--pp-pad-x);
+  min-height: 72px;
+}

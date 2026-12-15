@@ -8,7 +8,7 @@ import "../tokens.css";
 import "./badge.css";
 
 /** The tones of a badge; "neutral" is grey. */
-export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "error";
+export type BadgeTone = "neutral" | "accent" | "info" | "success" | "warning" | "error";
 
 /** The props of a badge. */
 export interface BadgeProps {

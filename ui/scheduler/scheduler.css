@@ -1,6 +1,13 @@
 /* The calendar frame and the month grid, written from the kit tokens in ../tokens.css. This replaces
    react-big-calendar's own stylesheet, which is never imported. The layout rules (flex, positions)
    are the ones the library needs; every colour, border and font comes from a --pp-* token. */
+:root {
+  /* Scheduler typography aliases mapped onto the kit's fluid type scale so custom overrides keep working. */
+  --sc-text-meta: var(--pp-text-xs);
+  --sc-text-body: var(--pp-text-md);
+  --sc-text-section: var(--pp-text-lg);
+  --sc-text-title: var(--pp-text-xl);
+}
 .pp-sc {
   --pp-sc-line: color-mix(in srgb, var(--pp-border) 40%, var(--pp-surface));
   --pp-sc-today: color-mix(in srgb, var(--pp-accent) 10%, var(--pp-surface));
@@ -25,7 +32,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  font-size: calc(14 / 14 * 1rem);
+  font-size: var(--sc-text-body);
 }
 .rbc-calendar *,
 .rbc-calendar *::before,

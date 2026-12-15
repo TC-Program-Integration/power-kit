@@ -46,9 +46,9 @@ html select:not([multiple]):disabled {
     margin-top: 4px;
     padding: 4px;
     border: 1px solid var(--pp-border);
-    border-radius: 6px;
+    border-radius: var(--pp-radius-md);
     background: var(--pp-surface);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+    box-shadow: var(--pp-shadow-raised);
     opacity: 1;
     transition:
       opacity var(--pp-base) var(--pp-ease),
@@ -76,8 +76,8 @@ html select:not([multiple]):disabled {
     outline: none;
   }
   select option:checked {
-    font-weight: 600;
-    background: color-mix(in srgb, var(--pp-accent) 12%, var(--pp-surface));
+    font-weight: var(--pp-weight-strong);
+    background: var(--pp-accent-tint);
   }
   select option::checkmark {
     color: var(--pp-accent);

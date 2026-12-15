@@ -1,7 +1,10 @@
-/* Responsive behaviour of the kit, for the devices a team really has: a mouse on a laptop, a finger or a pen on a Surface,
-   a thumb on a phone. A web resource runs in an iframe, so these media queries see the width of its pane.
-   Widths: 800px (side panels become sheets, tables become cards), 600px (dialogs become sheets), 480px (icons only).
-   See also useFormFactor.ts, which has the same widths for the code. */
+/* Responsive behaviour of the kit, for the devices a team really has: a mouse on a laptop, a finger or a pen on a
+   Surface, a thumb on a phone. A web resource runs in an iframe, so media queries see the width of its pane.
+   CSS custom properties cannot appear inside @media queries; keep these numbers synced with useFormFactor.ts:
+     --pp-bp-compact: 480px (COMPACT_BELOW: controls show only icons below 480px)
+     --pp-bp-dialog:  600px (DIALOG_BELOW: dialogs become bottom sheets below 600px)
+     --pp-bp-table:   720px (TABLE_BELOW: tables become stacked row cards below 720px)
+     --pp-bp-sheet:   800px (SHEET_BELOW: side panels become sheets below 800px) */
 :root {
   /* The smallest size of something to press: 32px for a mouse, 44px for a finger or a pen (WCAG 2.5.5, Fluent). */
   --pp-target: 32px;
@@ -15,6 +18,22 @@
   select,
   textarea {
     font-size: max(16px, 1em);
+  }
+  /* Ensure compact scheduler, team-grid, and table-sort controls expand to 44px touch targets on coarse pointers. */
+  .pp-sc-backlog-item,
+  .pp-sc-event-button,
+  .pp-sc-more-button,
+  .pp-sc-more-close,
+  .pp-tg-button,
+  .pp-table-sort {
+    min-height: var(--pp-target);
+  }
+  .pp-sc-more-button,
+  .pp-sc-more-close {
+    min-width: var(--pp-target);
+  }
+  .pp-tg-handle {
+    width: 16px;
   }
 }
 
@@ -101,7 +120,7 @@ summary {
     margin-bottom: 8px;
     padding: 8px 12px;
     border: 1px solid var(--pp-surface-alt);
-    border-radius: 6px;
+    border-radius: var(--pp-radius-md);
   }
   .pp-table tbody td {
     display: grid;
@@ -113,8 +132,8 @@ summary {
   }
   .pp-table tbody td::before {
     content: attr(data-label);
-    font-size: calc(12 / 14 * 1rem);
-    font-weight: 600;
+    font-size: var(--pp-text-xs);
+    font-weight: var(--pp-weight-strong);
     color: var(--pp-muted);
   }
   .pp-table tbody td:empty {
@@ -123,7 +142,7 @@ summary {
   .pp-table tbody td:first-child {
     display: block;
     padding-bottom: 6px;
-    font-weight: 600;
+    font-weight: var(--pp-weight-strong);
   }
   .pp-table tbody td:first-child::before {
     display: none;

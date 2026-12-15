@@ -1,0 +1,59 @@
+/* Motion utilities: staggered child entrances and skeleton shimmer placeholders. Respects reduced and off motion modes. */
+:root {
+  --pp-stagger-step: 40ms;
+}
+
+.pp-stagger > * {
+  animation: pp-pop-in var(--pp-base) var(--pp-ease) backwards;
+}
+.pp-stagger > *:nth-child(1) {
+  animation-delay: calc(0 * var(--pp-stagger-step));
+}
+.pp-stagger > *:nth-child(2) {
+  animation-delay: calc(1 * var(--pp-stagger-step));
+}
+.pp-stagger > *:nth-child(3) {
+  animation-delay: calc(2 * var(--pp-stagger-step));
+}
+.pp-stagger > *:nth-child(4) {
+  animation-delay: calc(3 * var(--pp-stagger-step));
+}
+.pp-stagger > *:nth-child(5) {
+  animation-delay: calc(4 * var(--pp-stagger-step));
+}
+.pp-stagger > *:nth-child(6) {
+  animation-delay: calc(5 * var(--pp-stagger-step));
+}
+
+@keyframes pp-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.pp-skeleton {
+  border-radius: var(--pp-radius-sm);
+  background-color: var(--pp-surface-alt);
+  background-image: linear-gradient(90deg, var(--pp-surface-alt) 25%, var(--pp-surface) 50%, var(--pp-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: pp-shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-stagger > * {
+    animation: none;
+  }
+  .pp-skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
+:root[data-motion="reduced"] .pp-skeleton,
+:root[data-motion="off"] .pp-skeleton {
+  animation: none !important;
+  background-image: none !important;
+}

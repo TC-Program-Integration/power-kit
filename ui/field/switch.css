@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: var(--pp-target);
   cursor: pointer;
 }
 
@@ -11,13 +12,13 @@
   width: 40px;
   height: 22px;
   margin: 0;
-  border: 1px solid var(--pp-border-strong, var(--pp-border));
-  border-radius: 999px;
-  background: var(--pp-surface-alt, #e5e7eb);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-pill);
+  background: var(--pp-surface-alt);
   cursor: pointer;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+    background-color var(--pp-fast) var(--pp-ease),
+    border-color var(--pp-fast) var(--pp-ease);
 }
 
 .pp-switch-input::before {
@@ -28,13 +29,13 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--pp-surface, #ffffff);
-  transition: transform 150ms ease;
+  background: var(--pp-surface);
+  transition: transform var(--pp-fast) var(--pp-ease);
 }
 
 .pp-switch-input:checked {
-  background: var(--pp-accent, #0f6cbd);
-  border-color: var(--pp-accent, #0f6cbd);
+  background: var(--pp-accent);
+  border-color: var(--pp-accent);
 }
 
 .pp-switch-input:checked::before {
@@ -42,6 +43,14 @@
 }
 
 .pp-switch-input:disabled {
-  opacity: 0.6;
+  background: var(--pp-surface-alt);
+  border-color: var(--pp-border);
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-switch-input,
+  .pp-switch-input::before {
+    transition: none;
+  }
 }

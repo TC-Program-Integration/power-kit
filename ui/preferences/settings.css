@@ -17,7 +17,7 @@
 }
 .pp-settings-group h3 {
   margin: 0;
-  font-size: calc(14 / 14 * 1rem);
+  font-size: var(--pp-text-md);
 }
 .pp-settings-field {
   display: grid;
@@ -25,13 +25,14 @@
 }
 .pp-settings-help {
   margin: 0;
-  font-size: calc(12 / 14 * 1rem);
+  font-size: var(--pp-text-xs);
   color: var(--pp-muted);
 }
 .pp-settings-check {
   display: inline-flex;
   gap: 8px;
   align-items: center;
+  min-height: var(--pp-target);
   cursor: pointer;
 }
 .pp-settings-check input {
