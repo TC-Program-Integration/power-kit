@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: Node ${{ matrix.node }}: format, lint, types, tests, pack
+    name: "Node ${{ matrix.node }}: format, lint, types, tests, pack"
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
