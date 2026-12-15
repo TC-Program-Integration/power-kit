@@ -8,9 +8,19 @@ export * from "./model/choices";
 export * from "./columns";
 export { manyToMany, defineSchema, type ManyToMany, type Schema, type SchemaContents } from "./model/define";
 export * from "./model/existing";
+export {
+  form,
+  type ColumnCode,
+  type Form,
+  type FormOptions,
+  type FormSection,
+  type FormTab,
+  type FormType,
+} from "./model/form";
+export { view, type View, type ViewColumn, type ViewOptions, type ViewSort } from "./model/view";
 export * from "./core/label";
 export { defineProject, type FlowsSolution, type Project, type ProjectOptions, type ValueStyle } from "./model/project";
-export { serialize, FORMAT_VERSION, type Json } from "./serialize";
+export { serialize, FORMAT_VERSION, type Json, type SerializeOptions } from "./serialize";
 export * from "./model/status";
 export * from "./model/table";
 export { validate, type Problem } from "./validate";

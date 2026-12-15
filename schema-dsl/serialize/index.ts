@@ -18,6 +18,8 @@ import {
   type LabelWriter,
 } from "./columns";
 
+import { formsViewsJson } from "./formsViews";
+
 export type { Json } from "./columns";
 
 /** The format version this serializer writes. The plugin refuses versions it doesn't know. */
@@ -25,8 +27,18 @@ export const FORMAT_VERSION = 1;
 
 const byName = (key: string) => (a: Json, b: Json) => String(a[key]).localeCompare(String(b[key]));
 
+/** What serialize() can be asked for beyond the format version 1 contract. */
+export interface SerializeOptions {
+  /**
+   * Also write the schema's forms and views (top-level `forms` and `views`). Off by default, so the output stays
+   * exactly what the Schema as Code plugin reads today (FORMAT_VERSION is unchanged); turn it on once the plugin
+   * understands forms and views.
+   */
+  readonly formsAndViews?: boolean;
+}
+
 /** The whole schema as JSON. `generatedBy` names the kit version that wrote it. */
-export function serialize(schema: Schema, generatedBy: string): Json {
+export function serialize(schema: Schema, generatedBy: string, options: SerializeOptions = {}): Json {
   const { project } = schema;
   const label = labelWriter(project.languages);
   const collected = collect(schema);
@@ -72,6 +84,7 @@ export function serialize(schema: Schema, generatedBy: string): Json {
     choices: collected.globalChoices.map((s) => globalChoiceJson(s, label)).sort(byName("logicalName")),
     tables: schema.tables.map((t) => tableJson(t, label)).sort(byName("logicalName")),
     relationships: [...oneToMany, ...customers, ...manyToMany].sort(byName("schemaName")),
+    ...(options.formsAndViews ? formsViewsJson(schema, label) : {}),
   };
 }
 

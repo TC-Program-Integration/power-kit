@@ -10,7 +10,7 @@ TypeScript **Core API**, bilingual (English / French) **React 19 UI kit**, and d
 |---|---|---|
 | `@tc-program-integration/power-kit/core` | `Xrm` context helpers, Dataverse Web API, metadata cache, batch writes with rollback, record dialogs (no React) | Browser / Dataverse (`Xrm`) |
 | `@tc-program-integration/power-kit/ui` | Accessible, Fluent-aligned bilingual React form fields, `SaveBar`, `DataTable`, `Chart`, dialogs, `SchedulerCalendar`, `TeamGrid` | React 19 + optional `chart.js` / `react-big-calendar` |
-| `@tc-program-integration/power-kit/schema-dsl` | Declarative TypeScript builders for Dataverse tables, columns, choices, relationships, and `dist/schema.json` serialization | None (zero Xrm, zero React, zero Node runtime deps) |
+| `@tc-program-integration/power-kit/schema-dsl` | Declarative TypeScript builders for Dataverse tables, columns, choices, relationships, forms and views, and `dist/schema.json` serialization | None (zero Xrm, zero React, zero Node runtime deps) |
 
 `@tc-program-integration/power-kit` ships uncompiled TypeScript and per-component CSS stylesheets (`"sideEffects": ["**/*.css"]`), so `esbuild` or `Vite` bundles **only** the components and styles your web resource imports.
 
@@ -21,7 +21,7 @@ TypeScript **Core API**, bilingual (English / French) **React 19 UI kit**, and d
 
 ## Quick install
 
-Requires **Node.js `>=24 <25`**. Install only the peer dependencies your pages use (`react`/`react-dom` for UI pages, `chart.js` for `<Chart />`, `react-big-calendar` for `<SchedulerCalendar />`, `@types/xrm` for `Xrm` types):
+Requires **Node.js `>=22`** (CI tests 22, 24 and 26; `.nvmrc` pins 24). Install only the peer dependencies your pages use (`react`/`react-dom` for UI pages, `chart.js` for `<Chart />`, `react-big-calendar` for `<SchedulerCalendar />`, `@types/xrm` for `Xrm` types):
 
 ```bash
 # Full UI + Dataverse types
@@ -39,6 +39,26 @@ import { Field, FormContext, Page, SaveBar, mountPage, text, useSaveBar } from "
 import { defineProject, defineSchema, serialize, table, text as schemaText } from "@tc-program-integration/power-kit/schema-dsl";
 ```
 
+## Schema DSL: forms and views (opt-in output)
+
+`form()` (solution component type 60) and `view()` (type 26) describe a table's forms and public views in TypeScript. Columns are named by the table's code names (`"primary"` is the primary column), and `validate()` checks that each form and view belongs to a table of the schema, that its columns exist, and that names, texts and default views are correct.
+
+```ts
+import { defineSchema, form, serialize, view } from "@tc-program-integration/power-kit/schema-dsl";
+
+const Main = form("ct_RequestMain", {
+  table: Request,
+  display: { en: "Request", fr: "Demande" },
+  tabs: [{ display: { en: "General", fr: "Général" }, sections: [{ display: { en: "Identity", fr: "Identité" }, columns: ["primary", "dueDate"] }] }],
+});
+const Open = view("ct_OpenRequests", { table: Request, display: { en: "Open requests", fr: "Demandes ouvertes" }, columns: ["primary", { column: "dueDate", width: 120 }], isDefault: true });
+
+const schema = defineSchema(project, { tables: [Request], forms: [Main], views: [Open] });
+serialize(schema, "my-kit-version"); // unchanged contract: no forms or views
+serialize(schema, "my-kit-version", { formsAndViews: true }); // adds top-level `forms` and `views`
+```
+
+Forms and views are **not written by default**. The `dist/schema.json` contract is read by the Schema as Code plugin, whose format is not publicly documented, so `FORMAT_VERSION` stays `1` and the default output is byte-for-byte what it was. With `formsAndViews: true`, `forms` and `views` are added as new top-level lists (no ids: the plugin derives them from the project id and schema name). Check that your plugin version accepts them before turning the option on; making them the default is a `FORMAT_VERSION` bump to decide together with the plugin.
 ## Documentation
 
 Official documentation (English & Français): **https://tc-program-integration.github.io/docs/tools/libraries/power-kit/**
@@ -61,14 +81,14 @@ Companion Python library for Power Automate cloud flows as code: [`power-flowkit
 
 ## Developing `power-kit`
 
-Needs Node 24 and pnpm:
+Needs Node 22 or newer (24 recommended, see `.nvmrc`) and pnpm:
 
 ```bash
 pnpm install
 pnpm check        # Prettier, ESLint (JSDoc + jsx-a11y + react-hooks), TypeScript, Vitest coverage
 ```
 
-Tests live in `test/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Tests live in `test/`: Xrm parity tests (native mock vs standalone client), axe-core accessibility tests, and the Schema DSL contract fixtures. See [CONTRIBUTING.md](CONTRIBUTING.md); changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Maintainer release checklist
 

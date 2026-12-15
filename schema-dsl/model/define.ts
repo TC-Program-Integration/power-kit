@@ -5,6 +5,8 @@
  */
 import type { ChoiceSet, ExistingChoice } from "./choices";
 import type { ExistingTable } from "./existing";
+import type { Form } from "./form";
+import type { View } from "./view";
 import type { Label } from "../core/label";
 import type { Project } from "./project";
 import type { Table } from "./table";
@@ -29,6 +31,10 @@ export interface SchemaContents {
   readonly manyToMany?: readonly ManyToMany[];
   /** Existing tables used by lookups are found by themselves; list others here. */
   readonly existing?: readonly (ExistingTable | ExistingChoice)[];
+  /** Forms of the tables. Written to dist/schema.json only when serialize() is asked for forms and views. */
+  readonly forms?: readonly Form[];
+  /** Views of the tables. Written to dist/schema.json only when serialize() is asked for forms and views. */
+  readonly views?: readonly View[];
 }
 
 /** A whole schema. */
@@ -39,6 +45,8 @@ export interface Schema {
   readonly choices: readonly ChoiceSet[];
   readonly manyToMany: readonly ManyToMany[];
   readonly existing: readonly (ExistingTable | ExistingChoice)[];
+  readonly forms: readonly Form[];
+  readonly views: readonly View[];
 }
 
 /** A many-to-many relationship between two tables (or a table and itself). */
@@ -68,5 +76,7 @@ export function defineSchema(project: Project, contents: SchemaContents): Schema
     choices: contents.choices ?? [],
     manyToMany: contents.manyToMany ?? [],
     existing: contents.existing ?? [],
+    forms: contents.forms ?? [],
+    views: contents.views ?? [],
   };
 }

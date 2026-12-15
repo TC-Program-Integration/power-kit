@@ -1,0 +1,232 @@
+{
+  "format": "schema-as-code",
+  "formatVersion": 1,
+  "generatedBy": "test",
+  "project": {
+    "key": "test",
+    "id": "0b6c1f0e-7a35-4f1f-9d1c-2a7e5c3b9d40"
+  },
+  "publisher": {
+    "uniqueName": "TestPublisher",
+    "prefix": "tst",
+    "optionPrefix": 12345
+  },
+  "solution": {
+    "uniqueName": "TestTables",
+    "display": {
+      "1033": "Test tables",
+      "1036": "Tables de test"
+    }
+  },
+  "languages": [1033, 1036],
+  "existing": {
+    "tables": [],
+    "choices": []
+  },
+  "choices": [],
+  "tables": [
+    {
+      "schemaName": "tst_Thing",
+      "logicalName": "tst_thing",
+      "entitySetName": "tst_things",
+      "primaryId": "tst_thingid",
+      "display": {
+        "1033": "tst_Thing",
+        "1036": "tst_Thing (fr)"
+      },
+      "plural": {
+        "1033": "tst_Things",
+        "1036": "tst_Things (fr)"
+      },
+      "description": {
+        "1033": "About tst_Thing",
+        "1036": "About tst_Thing (fr)"
+      },
+      "ownership": "user",
+      "audit": true,
+      "notes": false,
+      "activities": false,
+      "quickCreate": true,
+      "changeTracking": false,
+      "duplicateDetection": false,
+      "primary": {
+        "schemaName": "tst_ThingName",
+        "logicalName": "tst_thingname",
+        "display": {
+          "1033": "tst_ThingName",
+          "1036": "tst_ThingName (fr)"
+        },
+        "description": {
+          "1033": "About tst_ThingName",
+          "1036": "About tst_ThingName (fr)"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true,
+        "type": "text",
+        "maxLength": 100,
+        "format": "text"
+      },
+      "columns": [
+        {
+          "schemaName": "tst_Code",
+          "logicalName": "tst_code",
+          "display": {
+            "1033": "tst_Code",
+            "1036": "tst_Code (fr)"
+          },
+          "description": {
+            "1033": "About tst_Code",
+            "1036": "About tst_Code (fr)"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "text",
+          "maxLength": 100,
+          "format": "text"
+        },
+        {
+          "schemaName": "tst_Notes",
+          "logicalName": "tst_notes",
+          "display": {
+            "1033": "tst_Notes",
+            "1036": "tst_Notes (fr)"
+          },
+          "description": {
+            "1033": "About tst_Notes",
+            "1036": "About tst_Notes (fr)"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "text",
+          "maxLength": 100,
+          "format": "text"
+        }
+      ],
+      "keys": []
+    }
+  ],
+  "relationships": [],
+  "forms": [
+    {
+      "schemaName": "tst_ThingMain",
+      "table": "tst_thing",
+      "type": "main",
+      "display": {
+        "1033": "Thing",
+        "1036": "Chose"
+      },
+      "description": {
+        "1033": "The main form",
+        "1036": "Le formulaire principal"
+      },
+      "tabs": [
+        {
+          "display": {
+            "1033": "General",
+            "1036": "Général"
+          },
+          "sections": [
+            {
+              "display": {
+                "1033": "Identity",
+                "1036": "Identité"
+              },
+              "columns": ["tst_thingname", "tst_code"]
+            },
+            {
+              "display": {
+                "1033": "More",
+                "1036": "Plus"
+              },
+              "columns": ["tst_notes"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaName": "tst_ThingQuick",
+      "table": "tst_thing",
+      "type": "quickCreate",
+      "display": {
+        "1033": "Quick create",
+        "1036": "Création rapide"
+      },
+      "tabs": [
+        {
+          "display": {
+            "1033": "General",
+            "1036": "Général"
+          },
+          "sections": [
+            {
+              "display": {
+                "1033": "Name",
+                "1036": "Nom"
+              },
+              "columns": ["tst_thingname"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "schemaName": "tst_AllThings",
+      "table": "tst_thing",
+      "display": {
+        "1033": "All things",
+        "1036": "Toutes les choses"
+      },
+      "isDefault": true,
+      "columns": [
+        {
+          "column": "tst_thingname",
+          "width": 200
+        },
+        {
+          "column": "tst_code"
+        },
+        {
+          "column": "tst_notes"
+        }
+      ],
+      "sortBy": [
+        {
+          "column": "tst_code",
+          "direction": "desc"
+        },
+        {
+          "column": "tst_thingname",
+          "direction": "asc"
+        }
+      ]
+    },
+    {
+      "schemaName": "tst_CodedThings",
+      "table": "tst_thing",
+      "display": {
+        "1033": "Coded things",
+        "1036": "Choses codées"
+      },
+      "description": {
+        "1033": "Things with a code",
+        "1036": "Choses avec un code"
+      },
+      "isDefault": false,
+      "columns": [
+        {
+          "column": "tst_thingname"
+        },
+        {
+          "column": "tst_code"
+        }
+      ],
+      "sortBy": []
+    }
+  ]
+}

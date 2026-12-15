@@ -11,16 +11,22 @@ permissions:
 
 jobs:
   check:
-    name: Format, lint, types, tests, pack
+    name: Node ${{ matrix.node }}: format, lint, types, tests, pack
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm build
+      # Packing does not depend on the Node version: do it once
+      - if: matrix.node == 24
+        run: pnpm build

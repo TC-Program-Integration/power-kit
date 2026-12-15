@@ -11,6 +11,9 @@ import { describe, expect, it } from "vitest";
  * validation refuses true, because Dataverse never allows them in Advanced find. That flipped the two
  * file/image columns of full.json (ft_SlaDocument, ft_Picture) from true to false, which moved the hash
  * from 1317fbf3…b0a0e to aa76de86…2e9d. The plugin's constant must be updated to the same value.
+ *
+ * forms-views.json (serialize's opt-in `formsAndViews` output) is deliberately not hashed: it is not part of the
+ * contract the plugin reads today, and minimal.json and full.json did not change when forms and views were added.
  */
 const dir = "test/fixtures/schema";
 
