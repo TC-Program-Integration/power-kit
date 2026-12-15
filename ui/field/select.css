@@ -31,7 +31,11 @@ html select:not([multiple]):disabled {
   ::picker(select) {
     appearance: base-select;
   }
+  /* As specific as the rule above, so its appearance: none does not win and take the picker icon away with the
+     drawn chevron. The picker icon sits in the box's flow, so the room kept for the drawn chevron goes. */
   html select:not([multiple]) {
+    appearance: base-select;
+    padding-right: 8px;
     background-image: none;
   }
   select::picker-icon {
