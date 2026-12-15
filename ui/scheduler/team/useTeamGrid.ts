@@ -6,7 +6,7 @@
  * plan the bar is drawn again, perhaps in another row, so the focus goes back to it.
  */
 
-import { type DragEvent, useEffect, useRef, useState } from "react";
+import { type DragEvent, useCallback, useEffect, useRef, useState } from "react";
 import { addDays, daysBetween } from "../logic/dates";
 import { keyChange } from "../logic/keyMove";
 import type { PlacedBar } from "../logic/lanes";
@@ -23,11 +23,22 @@ export function useTeamGrid(props: TeamGridProps, outsideItem: OutsideItem | nul
   const { events, resources, from } = props;
   const dragged = useRef<{ entry: SchedulerEvent; offset: number; edge?: "start" | "end"; lane: number }>(undefined);
   const focusId = useRef<string>(undefined);
+  const carryTimer = useRef<number>(undefined);
   // While something is dragged the bars let the drop through to the day under them (set after the drag has begun).
   const [carrying, setCarrying] = useState(false);
   // What the drag would give the entry, drawn as a ghost bar (like the calendar's live preview), and which entry it is.
   const [preview, setPreview] = useState<DragPreview | null>(null);
   const [draggedId, setDraggedId] = useState<string>();
+
+  /** Cancels a pending carrying-state timer, if one is queued. */
+  const clearCarryTimer = useCallback(() => {
+    if (carryTimer.current !== undefined) {
+      window.clearTimeout(carryTimer.current);
+      carryTimer.current = undefined;
+    }
+  }, []);
+
+  useEffect(() => clearCarryTimer, [clearCarryTimer]);
 
   useEffect(() => {
     if (!focusId.current) return;
@@ -40,13 +51,16 @@ export function useTeamGrid(props: TeamGridProps, outsideItem: OutsideItem | nul
 
   /** Starts a drag: the bars let the drop through to the days (after the drag has begun), and this one dims. */
   const begin = (id: string) => {
+    clearCarryTimer();
     setDraggedId(id);
-    window.setTimeout(() => {
+    carryTimer.current = window.setTimeout(() => {
+      carryTimer.current = undefined;
       setCarrying(true);
     }, 0);
   };
   /** Ends a drag, dropped or not. */
   const finish = () => {
+    clearCarryTimer();
     dragged.current = undefined;
     setCarrying(false);
     setPreview(null);
