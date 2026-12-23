@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-23
+
+### Changed
+
+- `defaultPreferences.theme` is `"light"` (was `"system"`), so pages and dialogs match Power Apps, which stays light when
+  the device is in dark mode. `"system"` still follows the device when the user chooses it.
+
+## [2.8.0] - 2026-12-23
+
 ### Added
 
 - UI tokens: `--pp-border-subtle` (row dividers and card hairlines) and `--pp-border-neutral` (the outline of a neutral
