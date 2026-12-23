@@ -38,3 +38,57 @@
   font-weight: var(--pp-weight-strong);
   line-height: var(--pp-leading-tight);
 }
+
+/* The footer action bar: buttons at the right end, a link or status at the left (the start slot). */
+.pp-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pp-page-footer-start {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pp-page-footer-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A page in a Dataverse dialog: the dialog's header carries the title, so the body fills the dialog at a fixed
+   14px type scale (the same at any window width) and the footer stays at the bottom while the content scrolls. */
+.pp-page-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: none;
+  min-height: 100vh;
+  padding: 16px 24px;
+  font-size: 14px;
+  line-height: 20px;
+  --pp-text-md: 14px;
+  --pp-text-sm: 13px;
+  --pp-text-xs: 12px;
+  --pp-text-lg: 16px;
+}
+
+.pp-page-dialog > .pp-page-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: auto -24px -16px;
+  padding: 12px 24px;
+  background: var(--pp-surface);
+  border-top: 1px solid var(--pp-border-subtle);
+}
+
+.pp-page-dialog :focus-visible {
+  outline-offset: 1px;
+}

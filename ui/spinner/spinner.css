@@ -27,6 +27,21 @@
   border-width: 3px;
 }
 
+/* The block variant: the ring and its label centred in a column, as the whole body of a page that is loading. */
+.pp-spinner-block {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 160px;
+  text-align: center;
+}
+
+.pp-spinner.pp-spinner-block .pp-spinner-dot {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pp-spinner-dot {
     animation-duration: 3s;

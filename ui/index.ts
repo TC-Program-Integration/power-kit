@@ -162,7 +162,7 @@ export {
 } from "./form/types";
 export { RecordPicker, type RecordPickerProps } from "./record-picker/RecordPicker";
 export { Card, type CardProps, type CardTag } from "./layout/Card";
-export { Page, type PageBackground, type PageProps, Row, Section } from "./layout/layout";
+export { Page, type PageBackground, type PageChrome, type PageProps, Row, Section } from "./layout/layout";
 export { mountPage } from "./layout/mountPage";
 export { Button, type ButtonProps, type ButtonVariant } from "./save-bar/Button";
 export { VisuallyHidden, type VisuallyHiddenProps, type VisuallyHiddenTag } from "./utilities/VisuallyHidden";

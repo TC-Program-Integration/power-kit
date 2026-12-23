@@ -7,6 +7,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- UI tokens: `--pp-border-subtle` (row dividers and card hairlines) and `--pp-border-neutral` (the outline of a neutral
+  button), with dark and high contrast values.
+- UI layout: `<Page chrome="dialog">` for a page shown in a Dataverse dialog (the heading is kept for screen readers,
+  the body fills the dialog at a fixed 14px scale, and the dialog's background is used), `<Page footer>` for an action
+  bar at the bottom (it stays visible while the content scrolls in a dialog; in a dialog `titleActions` move to its left
+  end), and the `PageChrome` type.
+- UI feedback: `<Spinner block>` centres the ring and its label in a column, as the whole body of a page that is loading.
+- UI button: `.pp-outline-accent` gives a button the former blue-outlined secondary look, for the rare accent action.
+
+### Changed
+
+- `<Button variant="secondary">` (`.pp-secondary`) is a neutral white button with a grey outline and dark text, as in the
+  model-driven app's dialogs; only the primary is filled with the accent. Buttons use the 14px text size (was 13px).
+  Use `pp-outline-accent` for the old blue outline. `.pp-icon-only` is a square of the target size with a 16px icon.
+- `<Alert>` is a Fluent message bar: a tinted fill with a 1px hairline in a lighter shade of its colour, 4px radius, no
+  left stripe, and a leading 16px status icon per kind (info, warning, error, success). Roles and actions are unchanged.
+- The language switch is a link-style button: no border, the accent colour, and an underline on hover.
+
 ## [2.7.0] - 2026-12-15
 
 ### Added

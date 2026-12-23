@@ -22,10 +22,12 @@ export interface SpinnerProps {
   delay?: number;
   /** When true, keeps the label visually hidden while announcing it via `role="status"`. */
   srOnlyLabel?: boolean;
+  /** When true, the spinner fills a block: centred in a column at least 160px tall, with a 24px ring. Use it when the page is only loading. */
+  block?: boolean;
 }
 
 /** A turning ring and its label, announced politely to screen readers. */
-export function Spinner({ label, size = "md", delay = 0, srOnlyLabel = false }: SpinnerProps) {
+export function Spinner({ label, size = "md", delay = 0, srOnlyLabel = false, block = false }: SpinnerProps) {
   const { language } = useLanguage();
   const strings = useUiStrings();
   const [shownDelay, setShownDelay] = useState<number | null>(delay <= 0 ? delay : null);
@@ -44,7 +46,10 @@ export function Spinner({ label, size = "md", delay = 0, srOnlyLabel = false }: 
 
   const text = label ? localize(label, language) : strings.loading;
   return (
-    <span className={`pp-spinner pp-spinner-${size}`} role="status">
+    <span
+      className={block ? `pp-spinner pp-spinner-${size} pp-spinner-block` : `pp-spinner pp-spinner-${size}`}
+      role="status"
+    >
       <span className="pp-spinner-dot" aria-hidden="true" />
       <span className={srOnlyLabel ? "pp-sr-only" : undefined}>{text}</span>
     </span>
