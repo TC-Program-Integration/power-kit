@@ -13,6 +13,9 @@
   --pp-text: #323130;
   --pp-muted: #605e5c;
   --pp-border: #8a8886;
+  /* Hairlines between rows and around cards (Fluent subtle stroke) and the outline of a neutral button. */
+  --pp-border-subtle: #d1d1d1;
+  --pp-border-neutral: #d1d1d1;
   --pp-accent: #0f6cbd;
   /* The text on something filled with the accent (a button, a badge, the chosen segment). */
   --pp-on-accent: #ffffff;

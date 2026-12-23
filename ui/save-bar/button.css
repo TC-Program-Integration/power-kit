@@ -6,9 +6,9 @@
   /* For a plain <button class="pp-button"> with an icon and words as its own children. */
   gap: 6px;
   font: inherit;
-  font-size: var(--pp-text-sm);
+  font-size: var(--pp-text-md);
   font-weight: var(--pp-weight-strong);
-  line-height: 1.4;
+  line-height: 20px;
   padding: 5px 12px;
   border-radius: var(--pp-radius-sm);
   border: 1px solid var(--pp-accent);
@@ -55,9 +55,17 @@
   height: 14px;
 }
 
+/* A square button for one icon: the target size on each side, the icon centred at 16px. */
 .pp-button.pp-icon-only {
+  width: var(--pp-target);
   min-width: var(--pp-target);
   padding: 0;
+  justify-content: center;
+}
+
+.pp-button.pp-icon-only svg {
+  width: 16px;
+  height: 16px;
 }
 
 .pp-button:hover:not(:disabled) {
@@ -69,36 +77,20 @@
   background: color-mix(in srgb, var(--pp-accent) 78%, var(--pp-on-accent));
 }
 
+/* A neutral outlined button, as in the model-driven app's dialogs; only the primary is filled with the accent. */
 .pp-button.pp-secondary {
   background: var(--pp-surface);
-  color: var(--pp-accent);
+  color: var(--pp-text);
+  border-color: var(--pp-border-neutral);
 }
 
 .pp-button.pp-secondary:hover:not(:disabled) {
-  background: var(--pp-accent-tint);
+  background: var(--pp-surface-alt);
+  border-color: var(--pp-border);
 }
 
 .pp-button.pp-secondary:active:not(:disabled) {
-  background: color-mix(in srgb, var(--pp-accent) 20%, var(--pp-surface));
-}
-
-.pp-button.pp-danger {
-  border-color: var(--pp-error);
-  background: var(--pp-error);
-  color: var(--pp-on-accent, #ffffff);
-}
-
-.pp-button.pp-danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--pp-error) 88%, var(--pp-on-accent));
-}
-
-.pp-button.pp-danger.pp-secondary {
-  background: var(--pp-surface);
-  color: var(--pp-error);
-}
-
-.pp-button.pp-danger.pp-secondary:hover:not(:disabled) {
-  background: var(--pp-error-tint);
+  background: color-mix(in srgb, var(--pp-text) 12%, var(--pp-surface));
 }
 
 .pp-button.pp-subtle {

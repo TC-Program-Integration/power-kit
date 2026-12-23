@@ -3,11 +3,12 @@
   --pp-alert-bg: var(--pp-info-tint);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding: 8px 12px;
-  border-left: 4px solid var(--pp-alert-colour);
-  border-radius: var(--pp-radius-sm);
+  align-items: flex-start;
+  gap: 6px 8px;
+  padding: 10px 12px;
+  /* A message bar: a tinted fill, a hairline in a lighter shade of the status colour, and no stripe. */
+  border: 1px solid color-mix(in srgb, var(--pp-alert-colour) 30%, var(--pp-surface));
+  border-radius: 4px;
   background: var(--pp-alert-bg);
   color: var(--pp-text);
   overflow-wrap: anywhere;
@@ -26,6 +27,14 @@
 .pp-alert.pp-error {
   --pp-alert-colour: var(--pp-error);
   --pp-alert-bg: var(--pp-error-tint);
+}
+
+.pp-alert-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--pp-alert-colour);
 }
 
 .pp-alert-body {
@@ -69,5 +78,4 @@
 /* In high contrast, tinted surfaces always draw a full boundary in the status colour. */
 :root[data-contrast="high"] .pp-alert {
   border: 1px solid var(--pp-alert-colour);
-  border-left-width: 4px;
 }

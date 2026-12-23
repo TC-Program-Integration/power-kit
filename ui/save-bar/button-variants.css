@@ -1,0 +1,35 @@
+/* Button variants that follow the base button and the neutral secondary (imported after button.css, so they win ties). */
+
+/* The former blue-outlined secondary, for the rare button that must stand out as an accent action. */
+.pp-button.pp-outline-accent {
+  background: var(--pp-surface);
+  color: var(--pp-accent);
+  border-color: var(--pp-accent);
+}
+
+.pp-button.pp-outline-accent:hover:not(:disabled) {
+  background: var(--pp-accent-tint);
+}
+
+.pp-button.pp-outline-accent:active:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-accent) 20%, var(--pp-surface));
+}
+
+.pp-button.pp-danger {
+  border-color: var(--pp-error);
+  background: var(--pp-error);
+  color: var(--pp-on-accent, #ffffff);
+}
+
+.pp-button.pp-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-error) 88%, var(--pp-on-accent));
+}
+
+.pp-button.pp-danger.pp-secondary {
+  background: var(--pp-surface);
+  color: var(--pp-error);
+}
+
+.pp-button.pp-danger.pp-secondary:hover:not(:disabled) {
+  background: var(--pp-error-tint);
+}

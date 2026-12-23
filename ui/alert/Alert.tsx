@@ -10,6 +10,7 @@ import { DismissIcon } from "../icons/icons";
 import { Button } from "../save-bar/Button";
 import "../tokens.css";
 import "./alert.css";
+import { AlertIcon } from "./icons";
 
 /** The kinds of alert; each has its own colour. */
 export type AlertKind = "info" | "success" | "warning" | "error";
@@ -44,6 +45,7 @@ export function Alert({ kind = "info", title, action, onDismiss, details, childr
   const hasExtras = action !== undefined || onDismiss !== undefined || details !== undefined;
   return (
     <div className={`pp-alert pp-${kind}`} role={kind === "error" ? "alert" : "status"}>
+      <AlertIcon kind={kind} />
       {title !== undefined ? <strong>{localize(title, language)}</strong> : null}
       <span className="pp-alert-body">{children}</span>
       {action !== undefined && (

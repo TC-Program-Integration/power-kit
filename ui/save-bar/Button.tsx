@@ -6,6 +6,7 @@
 import type { ReactNode, Ref } from "react";
 import "../tokens.css";
 import "./button.css";
+import "./button-variants.css";
 
 /** Visual style of a Button. */
 export type ButtonVariant = "primary" | "secondary" | "danger" | "link" | "subtle";

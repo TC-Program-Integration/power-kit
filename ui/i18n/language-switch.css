@@ -8,14 +8,21 @@
   padding: 0;
 }
 
+/* A link, not a button: no border, the accent colour, and an underline only on hover or focus. */
 .pp-language button {
   font: inherit;
   color: var(--pp-accent);
-  background: var(--pp-surface);
-  border: 1px solid var(--pp-accent);
+  background: transparent;
+  border: 0;
   border-radius: 4px;
-  padding: 6px 12px;
+  padding: 4px 8px;
   cursor: pointer;
+}
+
+.pp-language button:hover {
+  background: var(--pp-accent-tint);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .pp-language button:focus-visible {
