@@ -29,9 +29,9 @@ export interface Preferences {
 /** The storage key of the preferences. */
 const storageKey = "pp-preferences";
 
-/** What a new user gets: the theme and the contrast follow the system, and the page moves only to answer what you do (quick, once, never one thing after another). */
+/** What a new user gets: the light theme (a page shown inside a Power Apps app matches the app, which stays light when the system is dark), the contrast follows the system, and the page moves only to answer what you do (quick, once, never one thing after another). */
 export const defaultPreferences: Preferences = {
-  theme: "system",
+  theme: "light",
   motion: "reduced",
   contrast: "system",
   strongFocus: false,
@@ -48,7 +48,7 @@ export function loadPreferences(): Preferences {
     const raw: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "null");
     const saved = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
     return {
-      theme: oneOf(saved.theme, ["system", "light", "dark"], "system"),
+      theme: oneOf(saved.theme, ["system", "light", "dark"], defaultPreferences.theme),
       motion: oneOf(saved.motion, ["system", "reduced", "off"], defaultPreferences.motion),
       contrast: oneOf(saved.contrast, ["system", "standard", "high"], "system"),
       strongFocus: saved.strongFocus === true,
